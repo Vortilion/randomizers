@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1797335623971,
+  "timestamp": 1797343951166,
   "index": "https://vortilion.github.io/randomizers/index.html",
   "assetGroups": [
     {
@@ -19,7 +19,7 @@
         "https://vortilion.github.io/randomizers/chunk-RLTDMRVG.js",
         "https://vortilion.github.io/randomizers/favicon.ico",
         "https://vortilion.github.io/randomizers/index.html",
-        "https://vortilion.github.io/randomizers/main-745XE6VV.js",
+        "https://vortilion.github.io/randomizers/main-ZNUQTVSI.js",
         "https://vortilion.github.io/randomizers/manifest.webmanifest",
         "https://vortilion.github.io/randomizers/styles-NLPIPQS7.css"
       ],
@@ -110,8 +110,8 @@
     "https://vortilion.github.io/randomizers/img/gwt-second-edition/station-master-07.png": "e5b541bdcd58fe821011bcd0ec31b9c642a09cfe",
     "https://vortilion.github.io/randomizers/img/gwt-second-edition/station-master-08.png": "ea84b6e6f8c677ff8ddb0cd183b0f5f9b471d9f7",
     "https://vortilion.github.io/randomizers/img/gwt-second-edition/station-master-09.png": "4d5b1a0880aec27148b3b3e438e62a81d43fcda5",
-    "https://vortilion.github.io/randomizers/index.html": "395652133521a1b147dfacb807efa61f88eef49e",
-    "https://vortilion.github.io/randomizers/main-745XE6VV.js": "94e328c181aa73394ff51d8b7f813171c15c3286",
+    "https://vortilion.github.io/randomizers/index.html": "74e4a857be97087435907ca4a57b91c8fea93cfb",
+    "https://vortilion.github.io/randomizers/main-ZNUQTVSI.js": "ae929db324f10e44de85dc92e853347afd47d455",
     "https://vortilion.github.io/randomizers/manifest.webmanifest": "508f5f45fef07b9dbb63625caff78b605adf6839",
     "https://vortilion.github.io/randomizers/styles-NLPIPQS7.css": "f9150c070a949fb3571881e0dab1edd89c3d5a86"
   },
