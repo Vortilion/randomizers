@@ -28,7 +28,7 @@ export const routes: Routes = [
       ),
   },
   {
-    path: 'riffwelten',
+    path: 'shallow-sea',
     loadComponent: () =>
       import('./riffwelten/riffwelten.component').then(
         (component) => component.RiffweltenComponent,
