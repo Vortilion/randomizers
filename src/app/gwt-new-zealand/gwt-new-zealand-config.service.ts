@@ -34,14 +34,14 @@ export class GwtNewZealandConfigService {
   deckbuildingModules = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
 
   harborMasters: Tile[] = [
-    { title: '1', sides: [{ title: 'front', image: 'img/gwt-nz/harbormaster-01.png' }] },
-    { title: '2', sides: [{ title: 'front', image: 'img/gwt-nz/harbormaster-02.png' }] },
-    { title: '3', sides: [{ title: 'front', image: 'img/gwt-nz/harbormaster-03.png' }] },
-    { title: '4', sides: [{ title: 'front', image: 'img/gwt-nz/harbormaster-04.png' }] },
-    { title: '5', sides: [{ title: 'front', image: 'img/gwt-nz/harbormaster-05.png' }] },
-    { title: '6', sides: [{ title: 'front', image: 'img/gwt-nz/harbormaster-06.png' }] },
-    { title: '7', sides: [{ title: 'front', image: 'img/gwt-nz/harbormaster-07.png' }] },
-    { title: '8', sides: [{ title: 'front', image: 'img/gwt-nz/harbormaster-08.png' }] },
+    { title: '1', sides: [{ title: 'front', image: 'img/gwt-new-zealand/harbormaster-01.png' }] },
+    { title: '2', sides: [{ title: 'front', image: 'img/gwt-new-zealand/harbormaster-02.png' }] },
+    { title: '3', sides: [{ title: 'front', image: 'img/gwt-new-zealand/harbormaster-03.png' }] },
+    { title: '4', sides: [{ title: 'front', image: 'img/gwt-new-zealand/harbormaster-04.png' }] },
+    { title: '5', sides: [{ title: 'front', image: 'img/gwt-new-zealand/harbormaster-05.png' }] },
+    { title: '6', sides: [{ title: 'front', image: 'img/gwt-new-zealand/harbormaster-06.png' }] },
+    { title: '7', sides: [{ title: 'front', image: 'img/gwt-new-zealand/harbormaster-07.png' }] },
+    { title: '8', sides: [{ title: 'front', image: 'img/gwt-new-zealand/harbormaster-08.png' }] },
   ];
 
   setPlayerCount(count: number): void {

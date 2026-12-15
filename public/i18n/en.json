@@ -198,7 +198,7 @@
     "guide-note-title": "Setup guide recommendation",
     "guide-note": "The setup guide recommends no more than 2 types from A, 2 from B, 3 from C, 2 from D, and 3 from E, plus exactly 1 type from F. It also recommends balancing types that require Coral Tiles with types that require Fish; that balance is optional and is not enforced by this randomizer."
   },
-  "gwt-nz": {
+  "new-zealand": {
     "app-title": "Great Western Trail New Zealand Setup Randomizer",
     "app-title-short": "GWT NZ Setup Randomizer",
     "options-label": "Options",

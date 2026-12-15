@@ -21,7 +21,7 @@ export const routes: Routes = [
       ),
   },
   {
-    path: 'gwt-nz',
+    path: 'gwt-new-zealand',
     loadComponent: () =>
       import('./gwt-new-zealand/gwt-new-zealand.component').then(
         (component) => component.GwtNewZealandComponent,
