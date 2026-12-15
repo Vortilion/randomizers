@@ -1,0 +1,34 @@
+.gwt-new-zealand-component {
+  --bg-color: #123f3a;
+  --mat-sys-primary: #b9dfc9;
+  --mat-sys-on-primary: #123f3a;
+  background:
+    radial-gradient(circle at top left, rgb(242 250 229 / 82%), transparent 40%),
+    linear-gradient(180deg, #e8f4e8 0%, #d2e7d6 48%, #b4d2be 100%);
+  color: #183a32;
+}
+
+.options-panel {
+  background-color: #f5fbf4;
+  border: 1px solid #adccb3;
+  color: #183a32;
+  --mat-sys-primary: #2d765d;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #d2eadb;
+  --mat-sys-on-primary-container: #183a32;
+  --mat-sys-surface: #f5fbf4;
+  --mat-sys-surface-container: #f5fbf4;
+  --mat-sys-surface-container-high: #eaf5e9;
+  --mat-sys-surface-container-highest: #e0efe0;
+  --mat-sys-surface-variant: #e0efe0;
+  --mat-sys-on-surface: #183a32;
+  --mat-sys-on-surface-variant: #426155;
+  --mat-sys-outline: #5d7967;
+  --mat-sys-outline-variant: #adccb3;
+}
+
+mat-card.setup-card {
+  background: #f5fbf4;
+  border: 1px solid #adccb3;
+  color: #183a32;
+}

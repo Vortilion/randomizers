@@ -41,6 +41,37 @@
             <p>{{ t('second-edition.description') }}</p>
           </mat-card-content>
         </mat-card>
+
+        <mat-card
+          class="dashboard-card"
+          role="link"
+          tabindex="0"
+          (click)="navigate('/riffwelten')"
+          (keydown.enter)="navigate('/riffwelten')"
+        >
+          <mat-card-header>
+            <mat-card-title>{{ t('riffwelten.title') }}</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p>{{ t('riffwelten.description') }}</p>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card
+          class="dashboard-card"
+          role="link"
+          tabindex="0"
+          (click)="navigate('/gwt-nz')"
+          (keydown.enter)="navigate('/gwt-nz')"
+          (keydown.space)="navigate('/gwt-nz'); $event.preventDefault()"
+        >
+          <mat-card-header>
+            <mat-card-title>{{ t('new-zealand.title') }}</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p>{{ t('new-zealand.description') }}</p>
+          </mat-card-content>
+        </mat-card>
       </div>
     </main>
 

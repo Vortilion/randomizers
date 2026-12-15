@@ -1,0 +1,196 @@
+<ng-container *transloco="let t; read: 'gwt-nz'">
+  <div class="gwt-new-zealand-component flex min-h-screen flex-col">
+    <app-page-header
+      [dashboardRoute]="'/'"
+      [titlePrefix]="'gwt-nz.'"
+    ></app-page-header>
+
+    <main class="flex-1 px-4 py-6 xSmall:px-8">
+      <div class="mx-auto w-full max-w-5xl">
+        <section
+          class="options-panel mb-6 rounded-xl p-4 xSmall:p-6"
+          aria-labelledby="gwt-nz-options-heading"
+        >
+          <h2
+            id="gwt-nz-options-heading"
+            class="mb-4 text-xl font-semibold"
+          >
+            {{ t('options-label') }}
+          </h2>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ t('player-count-select-label') }}</mat-label>
+            <mat-select
+              panelClass="new-zealand-select-panel"
+              [value]="playerCount()"
+              (selectionChange)="onPlayerCountChange($event)"
+            >
+              @for (option of playerCountList; track option.value) {
+                <mat-option [value]="option.value">
+                  {{ option.label }} {{ t('players-label') }}
+                </mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </section>
+
+        <div class="mb-4">
+          <button
+            [class]="{ 'w-full': isXSmall() }"
+            mat-flat-button
+            color="primary"
+            type="button"
+            (click)="randomizeSetup()"
+          >
+            {{ t('btn-setup-label') }}
+          </button>
+        </div>
+
+        <mat-grid-list
+          [cols]="isMax1280() ? 1 : 2"
+          rowHeight="180px"
+          gutterSize="5px"
+        >
+          <mat-grid-tile>
+            <mat-grid-tile-header>
+              <h3>{{ t('neutral-buildings-label') }}:</h3>
+            </mat-grid-tile-header>
+            <ul class="flex">
+              @for (building of randomNeutralBuildings(); track building.title) {
+                <li class="px-2 text-2xl xSmall:text-xl">
+                  {{ building.title }}
+                </li>
+              }
+            </ul>
+          </mat-grid-tile>
+
+          <mat-grid-tile>
+            <mat-grid-tile-header>
+              <h3>{{ t('harbor-masters-label') }}:</h3>
+            </mat-grid-tile-header>
+            <div class="flex items-center">
+              @for (harborMaster of randomHarborMasters(); track harborMaster.title) {
+                @if (harborMaster.sides[0].image; as image) {
+                  <img
+                    class="px-1 xSmall:px-2"
+                    [ngSrc]="image"
+                    [alt]="t('harbor-master-alt', { number: harborMaster.title })"
+                    width="58"
+                    height="68"
+                  />
+                }
+              }
+            </div>
+          </mat-grid-tile>
+
+          <mat-grid-tile>
+            <mat-grid-tile-header>
+              <h3>{{ t('deckbuilding-modules-label') }}:</h3>
+            </mat-grid-tile-header>
+            <ul class="flex">
+              @for (module of randomDeckbuildingModules(); track module) {
+                <li class="px-2 text-2xl xSmall:text-xl">{{ module }}</li>
+              }
+            </ul>
+          </mat-grid-tile>
+
+          <mat-grid-tile>
+            <mat-grid-tile-header>
+              <h3>{{ t('player-buildings-label') }}:</h3>
+            </mat-grid-tile-header>
+            <div class="flex flex-wrap">
+              @for (building of randomPlayerBuildings(); track building.title) {
+                <span class="flex-1 whitespace-nowrap px-2 text-2xl xSmall:text-xl">
+                  {{ building.title }}{{ building.sides[0].title }}
+                </span>
+              }
+            </div>
+          </mat-grid-tile>
+        </mat-grid-list>
+
+        <mat-card class="setup-card mt-2">
+          <mat-card-header>
+            <h2 class="text-xl font-semibold">
+              {{ t('further-setup-steps-label') }}
+            </h2>
+          </mat-card-header>
+          <mat-card-content>
+            <ol class="list-decimal space-y-3 pl-5">
+              <li>{{ t('further-steps-step1') }}</li>
+              <li>
+                {{ t('further-steps-step2') }}
+                <ul class="list-disc space-y-1 pl-6">
+                  @if (playerCount() === 2) {
+                    <li>{{ t('further-steps-step21') }}</li>
+                  }
+                  @if (playerCount() === 3) {
+                    <li>{{ t('further-steps-step22') }}</li>
+                  }
+                  @if (playerCount() === 4) {
+                    <li>{{ t('further-steps-step23') }}</li>
+                  }
+                </ul>
+              </li>
+              <li>{{ t('further-steps-step3') }}</li>
+              <li>{{ t('further-steps-step4') }}</li>
+              <li>
+                {{ t('further-steps-step5') }}
+                <ul class="list-disc space-y-1 pl-6">
+                  @if (playerCount() === 2) {
+                    <li>{{ t('further-steps-step51') }}</li>
+                  }
+                  @if (playerCount() === 3) {
+                    <li>{{ t('further-steps-step52') }}</li>
+                  }
+                  @if (playerCount() === 4) {
+                    <li>{{ t('further-steps-step53') }}</li>
+                  }
+                </ul>
+              </li>
+              <li>{{ t('further-steps-step6') }}</li>
+              <li>{{ t('further-steps-step7') }}</li>
+              <li>
+                {{ t('further-steps-step8') }}
+                <ul class="list-disc space-y-1 pl-6">
+                  @if (playerCount() === 2) {
+                    <li>{{ t('further-steps-step81') }}</li>
+                  }
+                  @if (playerCount() === 3) {
+                    <li>{{ t('further-steps-step82') }}</li>
+                  }
+                  @if (playerCount() === 4) {
+                    <li>{{ t('further-steps-step83') }}</li>
+                  }
+                </ul>
+              </li>
+              <li>
+                {{ t('further-steps-step9') }}
+                <ul class="list-disc space-y-1 pl-6">
+                  <li>{{ t('further-steps-step91') }}</li>
+                  <li>{{ t('further-steps-step92') }}</li>
+                  <li>{{ t('further-steps-step93') }}</li>
+                  <li>{{ t('further-steps-step94') }}</li>
+                </ul>
+              </li>
+              <li>{{ t('further-steps-step10') }}</li>
+              <li>
+                {{ t('further-steps-step11') }}
+                <ul class="list-disc space-y-1 pl-6">
+                  <li>{{ t('further-steps-step111') }}</li>
+                  <li>{{ t('further-steps-step112') }}</li>
+                  @if (playerCount() >= 3) {
+                    <li>{{ t('further-steps-step113') }}</li>
+                  }
+                  @if (playerCount() === 4) {
+                    <li>{{ t('further-steps-step114') }}</li>
+                  }
+                </ul>
+              </li>
+            </ol>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </main>
+
+    <app-page-footer />
+  </div>
+</ng-container>

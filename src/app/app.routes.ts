@@ -1,7 +1,5 @@
 import { Routes } from '@angular/router';
-import { GwtArgentinaComponent } from './gwt-argentina/gwt-argentina.component';
 import { RandomizersDashboardComponent } from './randomizers-dashboard/randomizers-dashboard.component';
-import { GwtSecondEditionComponent } from './gwt-second-edition/gwt-second-edition.component';
 
 export const routes: Routes = [
   {
@@ -10,11 +8,31 @@ export const routes: Routes = [
   },
   {
     path: 'gwt-argentina',
-    component: GwtArgentinaComponent,
+    loadComponent: () =>
+      import('./gwt-argentina/gwt-argentina.component').then(
+        (component) => component.GwtArgentinaComponent,
+      ),
   },
   {
     path: 'gwt-2nd-edition',
-    component: GwtSecondEditionComponent,
+    loadComponent: () =>
+      import('./gwt-second-edition/gwt-second-edition.component').then(
+        (component) => component.GwtSecondEditionComponent,
+      ),
+  },
+  {
+    path: 'gwt-nz',
+    loadComponent: () =>
+      import('./gwt-new-zealand/gwt-new-zealand.component').then(
+        (component) => component.GwtNewZealandComponent,
+      ),
+  },
+  {
+    path: 'riffwelten',
+    loadComponent: () =>
+      import('./riffwelten/riffwelten.component').then(
+        (component) => component.RiffweltenComponent,
+      ),
   },
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];

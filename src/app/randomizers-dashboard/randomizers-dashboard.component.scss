@@ -26,8 +26,17 @@
   background: rgb(255 252 247 / 88%);
   border: 1px solid rgb(109 76 65 / 14%);
   box-shadow: 0 18px 40px rgb(62 39 35 / 10%);
+  color: #3e2723;
   cursor: pointer;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+  mat-card-title {
+    color: #3e2723;
+  }
+
+  mat-card-content {
+    color: #5d4037;
+  }
 
   &:hover {
     box-shadow: 0 24px 48px rgb(62 39 35 / 18%);

@@ -6,6 +6,8 @@ Current sub-applications:
 
 - `GWT Argentina` at `/randomizers/gwt-argentina`
 - `GWT 2nd Edition` at `/randomizers/gwt-2nd-edition`
+- `GWT New Zealand` at `/randomizers/gwt-nz`
+- `Shallow Sea (Riffwelten)` at `/randomizers/riffwelten`
 
 ## Stack
 

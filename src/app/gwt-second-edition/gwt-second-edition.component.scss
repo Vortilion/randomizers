@@ -1,11 +1,36 @@
-.is-mobile {
-  .sidenav-container {
-    @apply flex-grow flex-shrink-0 basis-auto;
-  }
+.second-edition-component {
+  --bg-color: #263b32;
+  --mat-sys-primary: #eddaa1;
+  --mat-sys-on-primary: #263b32;
+  background:
+    radial-gradient(circle at top right, rgb(241 232 190 / 75%), transparent 40%),
+    linear-gradient(180deg, #f0efd9 0%, #d8d6b3 48%, #b9c29a 100%);
+  color: #2e3b2b;
 }
 
-.divider {
-  margin-bottom: 16px !important;
+.options-panel {
+  background-color: #f8f8ec;
+  border: 1px solid #bcc79d;
+  color: #2e3b2b;
+  --mat-sys-primary: #66763c;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #e4e9ce;
+  --mat-sys-on-primary-container: #2e3b2b;
+  --mat-sys-surface: #f8f8ec;
+  --mat-sys-surface-container: #f8f8ec;
+  --mat-sys-surface-container-high: #eff0dc;
+  --mat-sys-surface-container-highest: #e4e8cf;
+  --mat-sys-surface-variant: #e4e8cf;
+  --mat-sys-on-surface: #2e3b2b;
+  --mat-sys-on-surface-variant: #4a5942;
+  --mat-sys-outline: #687653;
+  --mat-sys-outline-variant: #bcc79d;
+}
+
+mat-card.setup-card {
+  background: #f8f8ec;
+  border: 1px solid #bcc79d;
+  color: #2e3b2b;
 }
 
 .options-list {

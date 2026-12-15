@@ -1,45 +1,29 @@
 <ng-container *transloco="let t; read: 'argentina'">
-  <div class="argentina-component flex flex-col" [class.is-mobile]="isXSmall()">
-    <app-page-header [sidebarHandle]="sidenav" [dashboardRoute]="'/'" [titlePrefix]="'argentina.'"> </app-page-header>
+  <div class="argentina-component flex min-h-screen flex-col">
+    <app-page-header [dashboardRoute]="'/'" [titlePrefix]="'argentina.'"></app-page-header>
 
-    <mat-sidenav-container
-      class="sidenav-container flex-1"
-      [style.paddingTop.px]="isXSmall() ? 56 : 0"
-      >
-      <mat-sidenav
-        class="sidenav"
-        #sidenav
-        [mode]="isXSmall() ? 'over' : 'side'"
-        [fixedInViewport]="isXSmall()"
-        fixedTopGap="56"
-        [opened]="!isXSmall() ? true : false"
-        >
-        <div class="sidenav__inner p-4">
-          <h2>{{ t("options-label") }}:</h2>
-          <mat-divider class="divider mb-4"></mat-divider>
-
-          <h3>{{ t("player-count-label") }}:</h3>
-          <mat-form-field appearance="fill">
+    <main class="flex-1 px-4 py-6 xSmall:px-8">
+      <div class="mx-auto w-full max-w-5xl">
+        <section class="options-panel mb-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="argentina-options-heading">
+          <h2 id="argentina-options-heading" class="mb-4 text-xl font-semibold">
+          {{ t("options-label") }}
+          </h2>
+          <mat-form-field appearance="outline">
             <mat-label>{{ t("player-count-select-label") }}</mat-label>
             <mat-select
+              panelClass="argentina-select-panel"
               [value]="playerCount()"
               (selectionChange)="onPlayerCountChange($event)"
-              >
+            >
               @for (playerCount of playerCountList(); track playerCount) {
-                <mat-option
-                  [value]="playerCount.value"
-                  >
+                <mat-option [value]="playerCount.value">
                   {{ playerCount.label }} <span>{{ t("players-label") }}</span>
                 </mat-option>
               }
             </mat-select>
           </mat-form-field>
-        </div>
-      </mat-sidenav>
+        </section>
 
-      <mat-sidenav-content>
-        <div class="sidenav-content flex flex-col min-h-full">
-          <div class="flex-1 px-2 xSmall:px-10 py-5">
             <div class="mb-4">
               <button
                 [class]="{ 'w-full': isXSmall() }"
@@ -138,17 +122,17 @@
                       </mat-grid-tile>
                     </mat-grid-list>
 
-                    <mat-card>
+                    <mat-card class="setup-card mt-2">
                       <mat-card-header>
-                        <h3>
-                          <span>{{ t("further-setup-steps-label") }}</span>
-                        </h3>
+                        <h2 class="text-xl font-semibold">
+                          {{ t("further-setup-steps-label") }}
+                        </h2>
                       </mat-card-header>
                       <mat-card-content>
-                        <ol class="pl-4 list-decimal">
+                        <ol class="list-decimal space-y-3 pl-5">
                           <li>
                             {{ t("further-steps-step1") }}
-                            <ul class="list-disc pl-8 text-gray-400">
+                            <ul class="list-disc space-y-1 pl-6">
                               <li>
                                 {{ t("further-steps-step1a") }}
                               </li>
@@ -162,7 +146,7 @@
                           </li>
                           <li>
                             {{ t("further-steps-step2") }}
-                            <ul class="list-disc pl-8 text-gray-400">
+                            <ul class="list-disc space-y-1 pl-6">
                               <li>
                                 {{ t("further-steps-step21") }}
                               </li>
@@ -176,7 +160,7 @@
                           </li>
                           <li>
                             {{ t("further-steps-step3") }}
-                            <ul class="list-disc pl-8 text-gray-400">
+                            <ul class="list-disc space-y-1 pl-6">
                               <li>
                                 {{ t("further-steps-step31") }}
                               </li>
@@ -190,7 +174,7 @@
                           </li>
                           <li>
                             {{ t("further-steps-step4") }}
-                            <ul class="list-disc pl-8 text-gray-400">
+                            <ul class="list-disc space-y-1 pl-6">
                               @if (playerCount() === 2) {
                                 <li>
                                   {{ t("further-steps-step41") }}
@@ -212,14 +196,14 @@
                             </ul>
                           </li>
                           <li>{{ t("further-steps-step5") }}</li>
-                          <li>
+                          <li class="space-y-1">
                             <p>{{ t("further-steps-step6") }}</p>
                             <p>{{ t("further-steps-step6a") }}</p>
                             <p>{{ t("further-steps-step6b") }}</p>
                           </li>
                           <li>
                             {{ t("further-steps-step7") }}
-                            <ul class="list-disc pl-8 text-gray-400">
+                            <ul class="list-disc space-y-1 pl-6">
                               @if (playerCount() === 2) {
                                 <li>
                                   {{ t("further-steps-step71") }}
@@ -239,7 +223,7 @@
                           </li>
                           <li>
                             {{ t("further-steps-step8") }}
-                            <ul class="list-disc pl-8 text-gray-400">
+                            <ul class="list-disc space-y-1 pl-6">
                               <li>{{ t("further-steps-step81") }}</li>
                               <li>{{ t("further-steps-step82") }}</li>
                               @if (playerCount() >= 3) {
@@ -257,10 +241,8 @@
                         </ol>
                       </mat-card-content>
                     </mat-card>
-                  </div>
-                </div>
-              </mat-sidenav-content>
-            </mat-sidenav-container>
-            <app-page-footer />
-          </div>
-        </ng-container>
+      </div>
+    </main>
+    <app-page-footer />
+  </div>
+  </ng-container>

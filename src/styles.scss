@@ -34,6 +34,77 @@ body {
   font-family: Roboto, "Helvetica Neue", sans-serif;
 }
 
+.options-panel,
+.randomizer-select-panel,
+.argentina-select-panel,
+.second-edition-select-panel,
+.new-zealand-select-panel {
+  color-scheme: light;
+  --mat-sys-primary: #145b55;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #c5ddd6;
+  --mat-sys-on-primary-container: #153a3a;
+  --mat-sys-surface: #ffffff;
+  --mat-sys-surface-container: #ffffff;
+  --mat-sys-surface-container-high: #f8fbfa;
+  --mat-sys-surface-container-highest: #f1f7f5;
+  --mat-sys-surface-variant: #e1efeb;
+  --mat-sys-on-surface: #153a3a;
+  --mat-sys-on-surface-variant: #35544e;
+  --mat-sys-outline: #58716a;
+  --mat-sys-outline-variant: #c5ddd6;
+}
+
+.argentina-select-panel {
+  --mat-sys-primary: #95552d;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #f4e3c2;
+  --mat-sys-on-primary-container: #49321e;
+  --mat-sys-on-surface: #3e2c20;
+  --mat-sys-on-surface-variant: #5d4a36;
+  --mat-sys-outline: #7b6546;
+  --mat-sys-outline-variant: #d5bd8d;
+}
+
+.second-edition-select-panel {
+  --mat-sys-primary: #66763c;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #e4e9ce;
+  --mat-sys-on-primary-container: #2e3b2b;
+  --mat-sys-on-surface: #2e3b2b;
+  --mat-sys-on-surface-variant: #4a5942;
+  --mat-sys-outline: #687653;
+  --mat-sys-outline-variant: #bcc79d;
+}
+
+.new-zealand-select-panel {
+  --mat-sys-primary: #2d765d;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #d2eadb;
+  --mat-sys-on-primary-container: #183a32;
+  --mat-sys-on-surface: #183a32;
+  --mat-sys-on-surface-variant: #426155;
+  --mat-sys-outline: #5d7967;
+  --mat-sys-outline-variant: #adccb3;
+}
+
+.riffwelten-select-panel {
+  color-scheme: light;
+  --mat-sys-primary: #116b8a;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #c5eaf1;
+  --mat-sys-on-primary-container: #103650;
+  --mat-sys-surface: #edf8fb;
+  --mat-sys-surface-container: #edf8fb;
+  --mat-sys-surface-container-high: #e3f3f7;
+  --mat-sys-surface-container-highest: #d7edf3;
+  --mat-sys-surface-variant: #e1f1f5;
+  --mat-sys-on-surface: #103650;
+  --mat-sys-on-surface-variant: #385a70;
+  --mat-sys-outline: #557789;
+  --mat-sys-outline-variant: #a9d2dc;
+}
+
 h2,
 h3 {
   margin: 0 0 16px;

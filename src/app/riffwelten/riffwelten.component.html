@@ -1,0 +1,120 @@
+<ng-container *transloco="let t; read: 'riffwelten'">
+  <div class="riffwelten-component flex min-h-screen flex-col">
+    <app-page-header [dashboardRoute]="'/'" [titlePrefix]="'riffwelten.'"></app-page-header>
+
+    <main class="flex-1 px-4 py-6 xSmall:px-8">
+      <div class="mx-auto max-w-5xl">
+        <section class="options-panel mb-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="options-heading">
+          <h2 id="options-heading" class="mb-4 text-xl font-semibold">
+            {{ t('options-label') }}
+          </h2>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ t('player-count-label') }}</mat-label>
+            <mat-select
+              panelClass="riffwelten-select-panel"
+              [value]="playerCount()"
+              (selectionChange)="onPlayerCountChange($event)"
+            >
+              @for (option of playerCountOptions; track option.value) {
+                <mat-option [value]="option.value">
+                  {{ option.label }}
+                  {{ option.value === 1 ? t('player-label') : t('players-label') }}
+                </mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          <p class="mt-1 text-sm">
+            {{ t('copies-summary', { count: sealifeTilesPerType() }) }}
+          </p>
+        </section>
+
+        <div class="setup-actions mb-5">
+          <h2 class="text-2xl font-semibold">{{ t('selection-heading') }}</h2>
+          <button
+            mat-flat-button
+            color="primary"
+            type="button"
+            (click)="randomizeSetup()"
+          >
+            {{ t('new-setup-label') }}
+          </button>
+        </div>
+
+        <section [attr.aria-label]="t('selected-list-label')">
+          <ul class="tile-grid">
+            @for (tile of selectedTypes(); track tile.id) {
+              <li class="tile-card rounded-xl p-4">
+                <span class="tile-card__class">{{ t('class-label', { class: tile.class }) }}</span>
+                <h3 class="mt-2 text-3xl font-bold">{{ tile.id }}</h3>
+                <p class="mt-2 text-sm">
+                  {{ t('copies-label', { count: sealifeTilesPerType() }) }}
+                </p>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section class="class-summary mt-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="class-summary-heading">
+          <h2 id="class-summary-heading" class="mb-3 text-lg font-semibold">
+            {{ t('class-summary-heading') }}
+          </h2>
+          <ul class="flex flex-wrap gap-3">
+            @for (item of classCounts(); track item.name) {
+              <li class="class-chip rounded-full px-3 py-1">
+                {{ t('class-count', { class: item.name, count: item.count, limit: item.limit }) }}
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section class="setup-info mt-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="setup-info-heading">
+          <h2 id="setup-info-heading" class="mb-4 text-xl font-semibold">
+            {{ t('setup-info-heading') }}
+          </h2>
+
+          <h3 class="font-semibold">{{ t('pouch-setup-heading') }}</h3>
+          <ul class="mb-5 mt-2 list-disc space-y-2 pl-6">
+            <li>{{ t('coral-pouch-setup') }}</li>
+            <li>
+              {{ t('fish-pouch-setup', { each: fishPerColor(), total: fishTotal() }) }}
+            </li>
+            <li>
+              {{ t('sealife-pouch-setup', { perType: sealifeTilesPerType(), total: sealifeTileTotal() }) }}
+            </li>
+          </ul>
+
+          <h3 class="font-semibold">{{ t('pool-setup-heading') }}</h3>
+          <ul class="mb-5 mt-2 list-disc space-y-2 pl-6">
+            <li>{{ t('coral-pool-setup') }}</li>
+            <li>{{ t('fish-pool-setup') }}</li>
+            <li>{{ t('sealife-pool-setup') }}</li>
+            <li>{{ t('ecosystem-card-setup') }}</li>
+            <li>{{ t('family-mode-setup') }}</li>
+          </ul>
+
+          <h3 class="font-semibold">{{ t('player-setup-heading') }}</h3>
+          <ul class="mt-2 list-disc space-y-2 pl-6">
+            <li>{{ t('player-pieces-setup') }}</li>
+            @if (playerCount() === 1) {
+              <li>{{ t('solo-mode-setup') }}</li>
+            }
+            <li>{{ t('first-player-setup') }}</li>
+            <li>{{ t('initial-sealife-draft') }}</li>
+          </ul>
+        </section>
+
+        <mat-card class="guide-note mt-5">
+          <mat-card-content class="flex items-start gap-3">
+            <mat-icon class="guide-note__icon" aria-hidden="true">info</mat-icon>
+            <div>
+              <h2 class="mb-2 text-lg font-semibold">{{ t('guide-note-title') }}</h2>
+              <p class="text-sm">{{ t('guide-note') }}</p>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </main>
+
+    <app-page-footer />
+  </div>
+</ng-container>
