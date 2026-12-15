@@ -3,6 +3,7 @@
   "en-language-label": "EN",
   "de-language-label": "DE",
   "pl-language-label": "PL",
+  "language-selector-label": "Sprache auswählen",
   "messages": {
     "update-available": "Update verfügbar"
   },
@@ -32,6 +33,48 @@
       "subtitle": "Great Western Trail: Neuseeland",
       "description": "Randomisiere neutrale Gebäude, Hafenmeister, Bonuskartensets und die Seiten der Spielergebäude für Neuseeland.",
       "action": "Neuseeland-Randomizer öffnen"
+    },
+    "res-arcana": {
+      "title": "Res Arcana",
+      "description": "Wähle zufällige Orte der Macht und richte das Spiel mit den gewünschten Erweiterungen ein."
+    }
+  },
+  "resarcana": {
+    "app-title": "Res Arcana Setup-Randomizer",
+    "app-title-short": "Res Arcana",
+    "options-label": "Optionen",
+    "expansions-label": "Erweiterungen",
+    "lux-et-tenebrae-label": "Lux et Tenebrae",
+    "perlae-imperii-label": "Perlae Imperii",
+    "player-count-label": "Anzahl Spieler",
+    "players-label": "Spieler",
+    "monument-count-summary": "Monumente im Spiel: {{count}}",
+    "places-count-summary": "Orte der Macht zum Auswählen: {{count}}",
+    "selection-heading": "Orte der Macht",
+    "new-setup-label": "Orte zufällig auswählen",
+    "selected-list-label": "Ausgewählte Orte der Macht",
+    "orange-side-label": "Orange Seite",
+    "blue-side-label": "Blaue Seite",
+    "empty-state": "Wähle die Erweiterungen und Spielerzahl aus und starte anschließend die zufällige Auswahl.",
+    "places-of-power": {
+      "sacred-grove": "Heiliger Hain",
+      "alchemists-tower": "Alchemistenturm",
+      "catacombs-of-the-dead": "Katakomben der Toten",
+      "sacrificial-pit": "Opfergrube",
+      "cursed-forge": "Verfluchte Schmiede",
+      "dwarven-mines": "Zwergenmine",
+      "coral-castle": "Korallenschloss",
+      "sunken-reef": "Versunkenes Schiff",
+      "dragons-lair": "Drachenhort",
+      "sorcerers-bestiary": "Bestarium",
+      "dragon-aerie": "Drachennest",
+      "crystal-keep": "Kristallpalast",
+      "temple-of-the-abyss": "Tempel des Abgrunds",
+      "gate-of-hell": "Tor zur Hölle",
+      "mystical-menagerie": "Magische Menagerie",
+      "alchemical-workshop": "Alchemistenwerkstatt",
+      "blood-isle": "Blutinsel",
+      "pearl-bed": "Perlenriff"
     }
   },
   "argentina": {
