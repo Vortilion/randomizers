@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1797333616120,
+  "timestamp": 1797335623971,
   "index": "https://vortilion.github.io/randomizers/index.html",
   "assetGroups": [
     {
@@ -11,17 +11,17 @@
         "ignoreVary": true
       },
       "urls": [
-        "https://vortilion.github.io/randomizers/chunk-3SPRK5SK.js",
-        "https://vortilion.github.io/randomizers/chunk-PTISAPXT.js",
-        "https://vortilion.github.io/randomizers/chunk-UCLHY5ZF.js",
-        "https://vortilion.github.io/randomizers/chunk-WX6TQ3T7.js",
-        "https://vortilion.github.io/randomizers/chunk-X2O3NOZ3.js",
-        "https://vortilion.github.io/randomizers/chunk-YNFFQSJJ.js",
+        "https://vortilion.github.io/randomizers/chunk-4KBVFOZW.js",
+        "https://vortilion.github.io/randomizers/chunk-4MN2WLQL.js",
+        "https://vortilion.github.io/randomizers/chunk-5CWV55DM.js",
+        "https://vortilion.github.io/randomizers/chunk-I3AOU763.js",
+        "https://vortilion.github.io/randomizers/chunk-JFO6VT27.js",
+        "https://vortilion.github.io/randomizers/chunk-RLTDMRVG.js",
         "https://vortilion.github.io/randomizers/favicon.ico",
         "https://vortilion.github.io/randomizers/index.html",
-        "https://vortilion.github.io/randomizers/main-BEKDLYBF.js",
+        "https://vortilion.github.io/randomizers/main-745XE6VV.js",
         "https://vortilion.github.io/randomizers/manifest.webmanifest",
-        "https://vortilion.github.io/randomizers/styles-Z66QDMYR.css"
+        "https://vortilion.github.io/randomizers/styles-NLPIPQS7.css"
       ],
       "patterns": []
     },
@@ -40,7 +40,6 @@
         "https://vortilion.github.io/randomizers/icons/icon-256x256.png",
         "https://vortilion.github.io/randomizers/icons/icon-384x384.png",
         "https://vortilion.github.io/randomizers/icons/icon-512x512.png",
-        "https://vortilion.github.io/randomizers/img/gwt-argentina/cover.jpg",
         "https://vortilion.github.io/randomizers/img/gwt-argentina/station-master-01.png",
         "https://vortilion.github.io/randomizers/img/gwt-argentina/station-master-02.png",
         "https://vortilion.github.io/randomizers/img/gwt-argentina/station-master-03.png",
@@ -49,7 +48,6 @@
         "https://vortilion.github.io/randomizers/img/gwt-argentina/station-master-06.png",
         "https://vortilion.github.io/randomizers/img/gwt-argentina/station-master-07.png",
         "https://vortilion.github.io/randomizers/img/gwt-argentina/station-master-08.png",
-        "https://vortilion.github.io/randomizers/img/gwt-new-zealand/cover.jpg",
         "https://vortilion.github.io/randomizers/img/gwt-new-zealand/harbormaster-01.png",
         "https://vortilion.github.io/randomizers/img/gwt-new-zealand/harbormaster-02.png",
         "https://vortilion.github.io/randomizers/img/gwt-new-zealand/harbormaster-03.png",
@@ -58,7 +56,6 @@
         "https://vortilion.github.io/randomizers/img/gwt-new-zealand/harbormaster-06.png",
         "https://vortilion.github.io/randomizers/img/gwt-new-zealand/harbormaster-07.png",
         "https://vortilion.github.io/randomizers/img/gwt-new-zealand/harbormaster-08.png",
-        "https://vortilion.github.io/randomizers/img/gwt-second-edition/cover.jpg",
         "https://vortilion.github.io/randomizers/img/gwt-second-edition/station-master-01.png",
         "https://vortilion.github.io/randomizers/img/gwt-second-edition/station-master-02.png",
         "https://vortilion.github.io/randomizers/img/gwt-second-edition/station-master-03.png",
@@ -67,8 +64,7 @@
         "https://vortilion.github.io/randomizers/img/gwt-second-edition/station-master-06.png",
         "https://vortilion.github.io/randomizers/img/gwt-second-edition/station-master-07.png",
         "https://vortilion.github.io/randomizers/img/gwt-second-edition/station-master-08.png",
-        "https://vortilion.github.io/randomizers/img/gwt-second-edition/station-master-09.png",
-        "https://vortilion.github.io/randomizers/img/riffwelten/cover.jpg"
+        "https://vortilion.github.io/randomizers/img/gwt-second-edition/station-master-09.png"
       ],
       "patterns": []
     }
@@ -76,12 +72,12 @@
   "dataGroups": [],
   "hashTable": {
     "https://vortilion.github.io/randomizers/apple-touch-icon.png": "19623438bf0af0a7254b6a9ae7cfadaeec05fcd1",
-    "https://vortilion.github.io/randomizers/chunk-3SPRK5SK.js": "a6753f62e20d40228bd10e78469182d0b58fbf18",
-    "https://vortilion.github.io/randomizers/chunk-PTISAPXT.js": "dd571e7e52b7ddf0c3b017990c7ac5bb4fcad03f",
-    "https://vortilion.github.io/randomizers/chunk-UCLHY5ZF.js": "002babb2d035a77d9090fbe100d0ccbba2ac78a6",
-    "https://vortilion.github.io/randomizers/chunk-WX6TQ3T7.js": "a5f42a736735c1391427dee5b9f6528e524cde43",
-    "https://vortilion.github.io/randomizers/chunk-X2O3NOZ3.js": "f1ecd5ebb3bbefee005c41d4fcbf0a9eab17142d",
-    "https://vortilion.github.io/randomizers/chunk-YNFFQSJJ.js": "1822cc9acad5a5de3f4ae8e61389f6341571651d",
+    "https://vortilion.github.io/randomizers/chunk-4KBVFOZW.js": "fb47bb60ec1878635e4f7d1009894ea1f94d1a7f",
+    "https://vortilion.github.io/randomizers/chunk-4MN2WLQL.js": "b14d5ff5d819e4b1c6bd124d2715ff1a4a40b4c5",
+    "https://vortilion.github.io/randomizers/chunk-5CWV55DM.js": "9a65b6bae96018d1c702c00b4c20eb8e94fca533",
+    "https://vortilion.github.io/randomizers/chunk-I3AOU763.js": "65e2594e775e9828e1fcc1cf53b974d0f58b38e6",
+    "https://vortilion.github.io/randomizers/chunk-JFO6VT27.js": "b9557992652b4f22405632c5e4c307f93bd24ae7",
+    "https://vortilion.github.io/randomizers/chunk-RLTDMRVG.js": "c35a72d418f288fa4bce0ca1902ab6c947e41759",
     "https://vortilion.github.io/randomizers/favicon-16x16.png": "51d85bfd0c7f291e87cc26dbbbaf9a47624682ac",
     "https://vortilion.github.io/randomizers/favicon-32x32.png": "530c7e60fddb65c0ff65769961c4971768b4fa8b",
     "https://vortilion.github.io/randomizers/favicon.ico": "f7357adb0a60cd0d29878becb72db669d9b3cec1",
@@ -89,7 +85,6 @@
     "https://vortilion.github.io/randomizers/icons/icon-256x256.png": "a3151cc3f34e905b7caf2401f4f1b6c8a26593d0",
     "https://vortilion.github.io/randomizers/icons/icon-384x384.png": "1c09aac08839a125fc1c58e16360c76c3288cf2b",
     "https://vortilion.github.io/randomizers/icons/icon-512x512.png": "7bf5711be7f32d360c3adfff06d06d7dc52ca20b",
-    "https://vortilion.github.io/randomizers/img/gwt-argentina/cover.jpg": "ef67df4670a22856438ca38a649921baea1c0cbd",
     "https://vortilion.github.io/randomizers/img/gwt-argentina/station-master-01.png": "ba48255fff4149904071aff08fddfc17ffc6cc14",
     "https://vortilion.github.io/randomizers/img/gwt-argentina/station-master-02.png": "f0fc45698e37ad9bf76f27b66e1c24570c924297",
     "https://vortilion.github.io/randomizers/img/gwt-argentina/station-master-03.png": "c33c27a91c09eb206e8a716640db5878993dbeb0",
@@ -98,7 +93,6 @@
     "https://vortilion.github.io/randomizers/img/gwt-argentina/station-master-06.png": "57a503fab1a49d24f593813484521200cdddbada",
     "https://vortilion.github.io/randomizers/img/gwt-argentina/station-master-07.png": "ecc6cc9e63cf4768f0dd82c4508ae636c7dd0809",
     "https://vortilion.github.io/randomizers/img/gwt-argentina/station-master-08.png": "9b51f4c21199d4b2dc54d7f88805dbed42da2d7e",
-    "https://vortilion.github.io/randomizers/img/gwt-new-zealand/cover.jpg": "a5aff8151928a1f41e56ee6d4e5a330527e660ac",
     "https://vortilion.github.io/randomizers/img/gwt-new-zealand/harbormaster-01.png": "dd286be2da080ca9d2b45fc094835d6d3facba38",
     "https://vortilion.github.io/randomizers/img/gwt-new-zealand/harbormaster-02.png": "6b7d7029a65496efe7561e5e45127a743f734d9a",
     "https://vortilion.github.io/randomizers/img/gwt-new-zealand/harbormaster-03.png": "4439dcc0cc053842d6488af16a39a4f6d7aeeeab",
@@ -107,7 +101,6 @@
     "https://vortilion.github.io/randomizers/img/gwt-new-zealand/harbormaster-06.png": "a880bd4d0e10dc2caae8ad366fcbdf1d5f17991b",
     "https://vortilion.github.io/randomizers/img/gwt-new-zealand/harbormaster-07.png": "e1da853002ddb724f1db6b54da745919889eaa43",
     "https://vortilion.github.io/randomizers/img/gwt-new-zealand/harbormaster-08.png": "733e88aed071d87ab784e8cd2ef2a34f74d3b666",
-    "https://vortilion.github.io/randomizers/img/gwt-second-edition/cover.jpg": "47cd638180fedb82460d6cf45a575b14357d90e5",
     "https://vortilion.github.io/randomizers/img/gwt-second-edition/station-master-01.png": "af0f9a58ef91c22a8d8d145c53de3c98f535b477",
     "https://vortilion.github.io/randomizers/img/gwt-second-edition/station-master-02.png": "8b78e906ab8dca113cbcddf6863a86cf283c54ef",
     "https://vortilion.github.io/randomizers/img/gwt-second-edition/station-master-03.png": "f38a4b964c5d694a7b55198b36d1da8c12c9787e",
@@ -117,11 +110,10 @@
     "https://vortilion.github.io/randomizers/img/gwt-second-edition/station-master-07.png": "e5b541bdcd58fe821011bcd0ec31b9c642a09cfe",
     "https://vortilion.github.io/randomizers/img/gwt-second-edition/station-master-08.png": "ea84b6e6f8c677ff8ddb0cd183b0f5f9b471d9f7",
     "https://vortilion.github.io/randomizers/img/gwt-second-edition/station-master-09.png": "4d5b1a0880aec27148b3b3e438e62a81d43fcda5",
-    "https://vortilion.github.io/randomizers/img/riffwelten/cover.jpg": "7db9155b72206257b3f5a47cf1dd7a9887517300",
-    "https://vortilion.github.io/randomizers/index.html": "034ee1520aa973592875101284a3de81ca0c7e10",
-    "https://vortilion.github.io/randomizers/main-BEKDLYBF.js": "3d3a14237bd0a787807e6ff50a160d7aede6b2ad",
+    "https://vortilion.github.io/randomizers/index.html": "395652133521a1b147dfacb807efa61f88eef49e",
+    "https://vortilion.github.io/randomizers/main-745XE6VV.js": "94e328c181aa73394ff51d8b7f813171c15c3286",
     "https://vortilion.github.io/randomizers/manifest.webmanifest": "508f5f45fef07b9dbb63625caff78b605adf6839",
-    "https://vortilion.github.io/randomizers/styles-Z66QDMYR.css": "85ca4f2c81fd32db9c02a7a266ca4ec78de74a2b"
+    "https://vortilion.github.io/randomizers/styles-NLPIPQS7.css": "f9150c070a949fb3571881e0dab1edd89c3d5a86"
   },
   "navigationUrls": [
     {
