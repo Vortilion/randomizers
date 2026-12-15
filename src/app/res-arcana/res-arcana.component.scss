@@ -48,17 +48,14 @@
   box-shadow: 0 2px 8px rgb(24 14 8 / 30%);
 }
 
-.place-card__color {
-  font-size: 0.875rem;
-  font-weight: 600;
+.place-card--orange {
+  background: #b45309;
+  color: #fff;
 }
 
-.place-card__color--orange {
-  color: #ffd1a1;
-}
-
-.place-card__color--blue {
-  color: #b6d7ff;
+.place-card--blue {
+  background: #1d4ed8;
+  color: #fff;
 }
 
 .setup-actions {
@@ -78,12 +75,6 @@
 }
 
 @media (min-width: 600px) {
-  .setup-actions {
-    align-items: center;
-    flex-direction: row;
-    justify-content: space-between;
-  }
-
   .setup-actions button {
     width: auto;
   }

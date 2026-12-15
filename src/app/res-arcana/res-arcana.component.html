@@ -65,12 +65,12 @@
           <section [attr.aria-label]="t('selected-list-label')">
             <ul class="place-grid" aria-live="polite">
               @for (place of selectedPlaces(); track place.name) {
-                <li class="place-card rounded-xl p-4">
-                  <span
-                    class="place-card__color"
-                    [class.place-card__color--orange]="place.color === 'orange'"
-                    [class.place-card__color--blue]="place.color === 'blue'"
-                  >
+                <li
+                  class="place-card rounded-xl p-4"
+                  [class.place-card--orange]="place.color === 'orange'"
+                  [class.place-card--blue]="place.color === 'blue'"
+                >
+                  <span class="sr-only">
                     {{ t(place.color + '-side-label') }}
                   </span>
                   <h3 class="place-card__name mt-2 text-xl font-bold">

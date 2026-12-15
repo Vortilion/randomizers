@@ -1,12 +1,24 @@
-.language-selector {
-  appearance: none;
-  background-color: transparent;
-  border: 1px solid currentColor;
-  border-radius: 0.25rem;
-  color: inherit;
-  cursor: pointer;
-  font: inherit;
-  padding: 0.4rem 0.6rem;
+.language-selector__trigger {
+  border-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: background-color 150ms ease;
+
+  &::after {
+    border-bottom: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    content: '';
+    height: 0.4rem;
+    margin-left: auto;
+    transform: rotate(45deg) translateY(-0.1rem);
+    width: 0.4rem;
+  }
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:hover {
+    background-color: rgb(255 255 255 / 10%);
+  }
 
   &:focus-visible {
     outline: 2px solid currentColor;
@@ -14,7 +26,31 @@
   }
 }
 
-.language-selector option {
+.language-selector__options {
   background: #fff;
-  color: #222;
+  border-color: #d6d3d1;
+  color: #292524;
+  min-width: 7rem;
+  z-index: 50;
+}
+
+.language-selector {
+  z-index: 30;
+}
+
+.language-selector__option {
+  color: inherit;
+  transition: background-color 150ms ease;
+
+  &:hover,
+  &:focus-visible,
+  &.active {
+    background-color: #f3eadc;
+    color: #59361e;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #74420f;
+    outline-offset: 2px;
+  }
 }

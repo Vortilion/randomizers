@@ -1,10 +1,37 @@
-<select
-  class="language-selector"
-  [value]="activeLang()"
-  [attr.aria-label]="'language-selector-label' | transloco"
-  (change)="onLanguageChange($event)"
->
-  @for (lang of availableLangs(); track lang) {
-    <option [value]="lang">{{ lang + '-language-label' | transloco }}</option>
-  }
-</select>
+<details class="language-selector relative" #languageMenu>
+  <summary
+    class="language-selector__trigger flex cursor-pointer list-none items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium"
+    #languageTrigger
+    [attr.aria-label]="'language-selector-label' | transloco"
+  >
+    <span
+      class="inline-flex size-5 shrink-0 items-center justify-center text-lg leading-none"
+      aria-hidden="true"
+    >
+      {{ flagForLanguage(activeLang()) }}
+    </span>
+    <span>{{ activeLang() + '-language-label' | transloco }}</span>
+  </summary>
+
+  <div
+    class="language-selector__options absolute right-0 top-full mt-2 rounded-lg border p-1.5 shadow-xl"
+  >
+    @for (lang of availableLangs(); track lang) {
+      <button
+        class="language-selector__option flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm"
+        type="button"
+        [class.active]="activeLang() === lang"
+        [attr.aria-current]="activeLang() === lang ? 'true' : null"
+        (click)="selectLanguage(lang, languageMenu, languageTrigger)"
+      >
+        <span
+          class="inline-flex size-5 shrink-0 items-center justify-center text-lg leading-none"
+          aria-hidden="true"
+        >
+          {{ flagForLanguage(lang) }}
+        </span>
+        <span>{{ lang + '-language-label' | transloco }}</span>
+      </button>
+    }
+  </div>
+</details>

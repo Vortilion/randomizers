@@ -5,6 +5,12 @@ import {
   getBrowserLang,
 } from '@jsverse/transloco';
 
+const LANGUAGE_FLAGS: Readonly<Record<string, string>> = {
+  de: '🇩🇪',
+  en: '🇬🇧',
+  pl: '🇵🇱',
+};
+
 @Component({
   selector: 'app-language-selector',
   imports: [TranslocoPipe],
@@ -37,17 +43,22 @@ export class LanguageSelectorComponent {
     }
   }
 
-  changeLanguage(lang: string | unknown): void {
-    if (typeof lang === 'string') {
-      this.translocoService.setActiveLang(lang);
-      this.activeLang.set(this.translocoService.getActiveLang());
-    }
+  changeLanguage(lang: string): void {
+    this.translocoService.setActiveLang(lang);
+    this.activeLang.set(this.translocoService.getActiveLang());
   }
 
-  onLanguageChange(event: Event): void {
-    const target = event.currentTarget;
-    if (target instanceof HTMLSelectElement) {
-      this.changeLanguage(target.value);
-    }
+  flagForLanguage(lang: string): string {
+    return LANGUAGE_FLAGS[lang] ?? '🌐';
+  }
+
+  selectLanguage(
+    lang: string,
+    menu: HTMLDetailsElement,
+    trigger: HTMLElement,
+  ): void {
+    this.changeLanguage(lang);
+    menu.open = false;
+    trigger.focus();
   }
 }
