@@ -2,12 +2,18 @@ import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { Component, signal, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatGridListModule } from '@angular/material/grid-list';
 import { MatDialog } from '@angular/material/dialog';
 import type { MatSelectChange } from '@angular/material/select';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import type { MatSlideToggleChange } from '@angular/material/slide-toggle';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { map } from 'rxjs/operators';
-import { MaterialModule } from '../material/material.module';
 import type { PlayerCountOption } from '../models/player-count-option.model';
 import type { Tile } from '../models/tile.model';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
@@ -20,7 +26,13 @@ import { VariantWarningDialogComponent } from './variant-warning-dialog.componen
   selector: 'app-gwt-second-edition',
   imports: [
     FormsModule,
-    MaterialModule,
+    MatButtonModule,
+    MatCardModule,
+    MatDialogModule,
+    MatFormFieldModule,
+    MatGridListModule,
+    MatSelectModule,
+    MatSlideToggleModule,
     PageHeaderComponent,
     PageFooterComponent,
     TranslocoDirective,

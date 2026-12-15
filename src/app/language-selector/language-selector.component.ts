@@ -4,11 +4,10 @@ import {
   TranslocoPipe,
   getBrowserLang,
 } from '@jsverse/transloco';
-import { MaterialModule } from '../material/material.module';
 
 @Component({
   selector: 'app-language-selector',
-  imports: [MaterialModule, TranslocoPipe],
+  imports: [TranslocoPipe],
   templateUrl: './language-selector.component.html',
   styleUrl: './language-selector.component.scss',
 })
@@ -16,12 +15,14 @@ export class LanguageSelectorComponent {
   private translocoService = inject(TranslocoService);
 
   activeLang = signal<string>('');
-  availableLangs = signal<ReturnType<TranslocoService['getAvailableLangs']>>([]);
+  availableLangs = signal<string[]>([]);
 
   constructor() {
     const browserLang = getBrowserLang();
     const availableLangs = this.translocoService.getAvailableLangs();
-    this.availableLangs.set(availableLangs);
+    this.availableLangs.set(
+      availableLangs.map((lang) => (typeof lang === 'string' ? lang : lang.id)),
+    );
 
     if (browserLang && this.translocoService.isLang(browserLang)) {
       this.activeLang.set(browserLang);
@@ -40,6 +41,13 @@ export class LanguageSelectorComponent {
     if (typeof lang === 'string') {
       this.translocoService.setActiveLang(lang);
       this.activeLang.set(this.translocoService.getActiveLang());
+    }
+  }
+
+  onLanguageChange(event: Event): void {
+    const target = event.currentTarget;
+    if (target instanceof HTMLSelectElement) {
+      this.changeLanguage(target.value);
     }
   }
 }

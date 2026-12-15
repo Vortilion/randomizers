@@ -34,5 +34,12 @@ export const routes: Routes = [
         (component) => component.RiffweltenComponent,
       ),
   },
+  {
+    path: 'res-arcana',
+    loadComponent: () =>
+      import('./res-arcana/res-arcana.component').then(
+        (component) => component.ResArcanaComponent,
+      ),
+  },
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];

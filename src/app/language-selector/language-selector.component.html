@@ -1,27 +1,10 @@
-<button
-  mat-icon-button
-  [matMenuTriggerFor]="menu"
-  class="example-icon favorite-icon"
-  aria-label="Language Selection"
-  >
-  <mat-icon>translate</mat-icon>
-</button>
-<span>{{ activeLang() + '-language-label' | transloco }}</span>
-<mat-menu #menu="matMenu">
+<select
+  class="language-selector"
+  [value]="activeLang()"
+  [attr.aria-label]="'language-selector-label' | transloco"
+  (change)="onLanguageChange($event)"
+>
   @for (lang of availableLangs(); track lang) {
-    <button
-      mat-menu-item
-      (click)="changeLanguage(lang)"
-      [class.active]="activeLang() === lang"
-      >
-      <mat-icon
-        [style.color]="activeLang() === lang ? 'rgb(255 143 0)' : null"
-        >
-        language
-      </mat-icon>
-      <span [style.color]="activeLang() === lang ? 'rgb(255 143 0)' : null">
-        {{ lang + '-language-label' | transloco }}
-      </span>
-    </button>
+    <option [value]="lang">{{ lang + '-language-label' | transloco }}</option>
   }
-</mat-menu>
+</select>

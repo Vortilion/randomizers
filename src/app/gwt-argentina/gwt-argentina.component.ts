@@ -1,13 +1,17 @@
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { Component, signal, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectChange } from '@angular/material/select';
+import { MatSelectModule } from '@angular/material/select';
+import { MatGridListModule } from '@angular/material/grid-list';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { map } from 'rxjs/operators';
 import type { PlayerCountOption } from '../models/player-count-option.model';
 import type { Tile } from '../models/tile.model';
 import { GwtArgentinaConfigService } from './gwt-argentina-config.service';
-import { MaterialModule } from '../material/material.module';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { PageHeaderComponent } from '../page-header/page-header.component';
 import { LocalStorageService } from '../shared/local-storage.service';
@@ -15,7 +19,11 @@ import { LocalStorageService } from '../shared/local-storage.service';
 @Component({
   selector: 'app-gwt-argentina',
   imports: [
-    MaterialModule,
+    MatButtonModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    MatGridListModule,
     PageHeaderComponent,
     PageFooterComponent,
     TranslocoDirective,

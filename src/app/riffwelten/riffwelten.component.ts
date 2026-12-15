@@ -1,8 +1,12 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
 import { MatSelectChange } from '@angular/material/select';
+import { MatSelectModule } from '@angular/material/select';
 import { TranslocoDirective } from '@jsverse/transloco';
 import type { PlayerCountOption } from '../models/player-count-option.model';
-import { MaterialModule } from '../material/material.module';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { PageHeaderComponent } from '../page-header/page-header.component';
 import { LocalStorageService } from '../shared/local-storage.service';
@@ -23,7 +27,11 @@ const FISH_PER_COLOR_BY_PLAYER_COUNT: Readonly<Record<number, number>> = {
 @Component({
   selector: 'app-riffwelten',
   imports: [
-    MaterialModule,
+    MatButtonModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatSelectModule,
     PageHeaderComponent,
     PageFooterComponent,
     TranslocoDirective,

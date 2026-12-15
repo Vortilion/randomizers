@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
+import { MatToolbarModule } from '@angular/material/toolbar';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { MaterialModule } from '../material/material.module';
 
 @Component({
   selector: 'app-page-footer',
-  imports: [MaterialModule, TranslocoPipe],
+  imports: [MatToolbarModule, TranslocoPipe],
   templateUrl: './page-footer.component.html',
   styleUrls: ['./page-footer.component.scss'],
 })

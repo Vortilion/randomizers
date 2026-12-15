@@ -2,12 +2,16 @@ import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { NgOptimizedImage } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatGridListModule } from '@angular/material/grid-list';
 import type { MatSelectChange } from '@angular/material/select';
+import { MatSelectModule } from '@angular/material/select';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { map } from 'rxjs/operators';
 import type { PlayerCountOption } from '../models/player-count-option.model';
 import type { Tile } from '../models/tile.model';
-import { MaterialModule } from '../material/material.module';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { PageHeaderComponent } from '../page-header/page-header.component';
 import { LocalStorageService } from '../shared/local-storage.service';
@@ -19,7 +23,11 @@ const PLAYER_COUNT_STORAGE_KEY = 'gwt-nz-playerCount';
   selector: 'app-gwt-new-zealand',
   standalone: true,
   imports: [
-    MaterialModule,
+    MatButtonModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatGridListModule,
+    MatSelectModule,
     NgOptimizedImage,
     PageFooterComponent,
     PageHeaderComponent,

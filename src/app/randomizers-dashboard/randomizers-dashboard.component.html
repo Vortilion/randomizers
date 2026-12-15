@@ -14,66 +14,45 @@
 
     <main class="flex-1 px-4 pb-8 xSmall:px-8">
       <div class="mx-auto grid max-w-7xl gap-x-2 gap-y-4 lg:grid-cols-3">
-        <mat-card
+        <a
           class="dashboard-card w-full"
-          appearance="outlined"
-          (click)="navigate('/gwt-2nd-edition')"
-          (keydown.enter)="navigate('/gwt-2nd-edition')"
-          (keydown.space)="navigate('/gwt-2nd-edition'); $event.preventDefault()"
+          routerLink="/gwt-2nd-edition"
         >
-          <mat-card-header>
-            <mat-card-title>{{ t('second-edition.title') }}</mat-card-title>
-          </mat-card-header>
-          <mat-card-content>
-            <p class="mt-4">{{ t('second-edition.description') }}</p>
-          </mat-card-content>
-        </mat-card>
+          <h2 class="dashboard-card__title">{{ t('second-edition.title') }}</h2>
+          <p class="mt-4">{{ t('second-edition.description') }}</p>
+        </a>
 
-        <mat-card
+        <a
           class="dashboard-card w-full"
-          appearance="outlined"
-          (click)="navigate('/gwt-argentina')"
-          (keydown.enter)="navigate('/gwt-argentina')"
-          (keydown.space)="navigate('/gwt-argentina'); $event.preventDefault()"
+          routerLink="/gwt-argentina"
         >
-          <mat-card-header>
-            <mat-card-title>{{ t('argentina.title') }}</mat-card-title>
-          </mat-card-header>
-          <mat-card-content>
-            <p class="mt-4">{{ t('argentina.description') }}</p>
-          </mat-card-content>
-        </mat-card>
+          <h2 class="dashboard-card__title">{{ t('argentina.title') }}</h2>
+          <p class="mt-4">{{ t('argentina.description') }}</p>
+        </a>
 
-        <mat-card
+        <a
           class="dashboard-card w-full"
-          appearance="outlined"
-          (click)="navigate('/gwt-new-zealand')"
-          (keydown.enter)="navigate('/gwt-new-zealand')"
-          (keydown.space)="navigate('/gwt-new-zealand'); $event.preventDefault()"
+          routerLink="/gwt-new-zealand"
         >
-          <mat-card-header>
-            <mat-card-title>{{ t('new-zealand.title') }}</mat-card-title>
-          </mat-card-header>
-          <mat-card-content>
-            <p class="mt-4">{{ t('new-zealand.description') }}</p>
-          </mat-card-content>
-        </mat-card>
+          <h2 class="dashboard-card__title">{{ t('new-zealand.title') }}</h2>
+          <p class="mt-4">{{ t('new-zealand.description') }}</p>
+        </a>
 
-        <mat-card
+        <a
           class="dashboard-card w-full"
-          role="link"
-          tabindex="0"
-          (click)="navigate('/shallow-sea')"
-          (keydown.enter)="navigate('/shallow-sea')"
-          (keydown.space)="navigate('/shallow-sea'); $event.preventDefault()"
+          routerLink="/shallow-sea"
         >
-          <mat-card-header>
-            <mat-card-title>{{ t('riffwelten.title') }}</mat-card-title>
-          </mat-card-header>
-          <mat-card-content>
-            <p>{{ t('riffwelten.description') }}</p>
-          </mat-card-content>
-        </mat-card>
+          <h2 class="dashboard-card__title">{{ t('riffwelten.title') }}</h2>
+          <p class="mt-4">{{ t('riffwelten.description') }}</p>
+        </a>
+
+        <a
+          class="dashboard-card w-full"
+          routerLink="/res-arcana"
+        >
+          <h2 class="dashboard-card__title">{{ t('res-arcana.title') }}</h2>
+          <p class="mt-4">{{ t('res-arcana.description') }}</p>
+        </a>
 
       </div>
     </main>

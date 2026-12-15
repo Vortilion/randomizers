@@ -3,6 +3,7 @@
   "en-language-label": "EN",
   "de-language-label": "DE",
   "pl-language-label": "PL",
+  "language-selector-label": "Select language",
   "messages": {
     "update-available": "Update available"
   },
@@ -32,6 +33,48 @@
       "subtitle": "Great Western Trail: New Zealand",
       "description": "Randomize neutral buildings, harbor masters, bonus card sets, and player building sides for New Zealand.",
       "action": "Open New Zealand randomizer"
+    },
+    "res-arcana": {
+      "title": "Res Arcana",
+      "description": "Randomize Places of Power and set up the game with your chosen expansions."
+    }
+  },
+  "resarcana": {
+    "app-title": "Res Arcana Setup Randomizer",
+    "app-title-short": "Res Arcana",
+    "options-label": "Options",
+    "expansions-label": "Expansions",
+    "lux-et-tenebrae-label": "Lux et Tenebrae",
+    "perlae-imperii-label": "Perlae Imperii",
+    "player-count-label": "Number of players",
+    "players-label": "players",
+    "monument-count-summary": "Monuments in play: {{count}}",
+    "places-count-summary": "Places of Power to select: {{count}}",
+    "selection-heading": "Places of Power",
+    "new-setup-label": "Randomize Places",
+    "selected-list-label": "Selected Places of Power",
+    "orange-side-label": "Orange side",
+    "blue-side-label": "Blue side",
+    "empty-state": "Choose your expansions and player count, then randomize the Places of Power.",
+    "places-of-power": {
+      "sacred-grove": "Sacred Grove",
+      "alchemists-tower": "Alchemist's Tower",
+      "catacombs-of-the-dead": "Catacombs of the Dead",
+      "sacrificial-pit": "Sacrificial Pit",
+      "cursed-forge": "Cursed Forge",
+      "dwarven-mines": "Dwarven Mines",
+      "coral-castle": "Coral Castle",
+      "sunken-reef": "Sunken Reef",
+      "dragons-lair": "Dragon's Lair",
+      "sorcerers-bestiary": "Sorcerer's Bestiary",
+      "dragon-aerie": "Dragon Aerie",
+      "crystal-keep": "Crystal Keep",
+      "temple-of-the-abyss": "Temple of the Abyss",
+      "gate-of-hell": "Gate of Hell",
+      "mystical-menagerie": "Mystical Menagerie",
+      "alchemical-workshop": "Alchemical Workshop",
+      "blood-isle": "Blood Isle",
+      "pearl-bed": "Pearl Bed"
     }
   },
   "argentina": {

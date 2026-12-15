@@ -1,17 +1,21 @@
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { MatSidenav } from '@angular/material/sidenav';
 import { Component, input, inject } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs/operators';
 import { LanguageSelectorComponent } from '../language-selector/language-selector.component';
-import { MaterialModule } from '../material/material.module';
 
 @Component({
   selector: 'app-page-header',
   imports: [
-    MaterialModule,
+    MatButtonModule,
+    MatIconModule,
+    MatToolbarModule,
     LanguageSelectorComponent,
     TranslocoPipe,
     RouterLink,

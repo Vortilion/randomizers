@@ -8,6 +8,7 @@ Current sub-applications:
 - `GWT 2nd Edition` at `/randomizers/gwt-2nd-edition`
 - `GWT New Zealand` at `/randomizers/gwt-new-zealand`
 - `Shallow Sea (Riffwelten)` at `/randomizers/shallow-sea`
+- `Res Arcana` at `/randomizers/res-arcana`
 
 ## Stack
 
@@ -47,6 +48,7 @@ The application uses a parent route at `/randomizers`:
 - `/randomizers/gwt-2nd-edition`: Great Western Trail 2nd Edition randomizer
 - `/randomizers/gwt-new-zealand`: Great Western Trail New Zealand randomizer
 - `/randomizers/shallow-sea`: Shallow Sea (Riffwelten) randomizer
+- `/randomizers/res-arcana`: Res Arcana randomizer
 
 ## Deployment
 
