@@ -13,79 +13,54 @@
     </header>
 
     <main class="flex-1 px-4 pb-8 xSmall:px-8">
-      <div class="grid gap-4 lg:grid-cols-3">
+      <div class="mx-auto grid max-w-7xl gap-x-2 gap-y-4 lg:grid-cols-3">
         <mat-card
-          class="dashboard-card"
+          class="dashboard-card w-full"
           appearance="outlined"
           (click)="navigate('/gwt-2nd-edition')"
           (keydown.enter)="navigate('/gwt-2nd-edition')"
           (keydown.space)="navigate('/gwt-2nd-edition'); $event.preventDefault()"
         >
           <mat-card-header>
-            <mat-card-title>
-              <p class="mb-4">{{ t('second-edition.title') }}</p></mat-card-title>
+            <mat-card-title>{{ t('second-edition.title') }}</mat-card-title>
           </mat-card-header>
-          <img
-            mat-card-image
-            ngSrc="img/gwt-second-edition/cover.jpg"
-            alt="Cover of Great Western Trail: Second Edition"
-            width="500"
-            height="499"
-          />
           <mat-card-content>
             <p class="mt-4">{{ t('second-edition.description') }}</p>
           </mat-card-content>
         </mat-card>
 
         <mat-card
-          class="dashboard-card"
+          class="dashboard-card w-full"
           appearance="outlined"
           (click)="navigate('/gwt-argentina')"
           (keydown.enter)="navigate('/gwt-argentina')"
           (keydown.space)="navigate('/gwt-argentina'); $event.preventDefault()"
         >
           <mat-card-header>
-            <mat-card-title>
-              <p class="mb-4">{{ t('argentina.title') }}</p>
-            </mat-card-title>
+            <mat-card-title>{{ t('argentina.title') }}</mat-card-title>
           </mat-card-header>
-          <img
-            mat-card-image
-            ngSrc="img/gwt-argentina/cover.jpg"
-            alt="Cover of Great Western Trail: Argentina"
-            width="600"
-            height="600"
-          />
           <mat-card-content>
             <p class="mt-4">{{ t('argentina.description') }}</p>
           </mat-card-content>
         </mat-card>
 
         <mat-card
-          class="dashboard-card"
+          class="dashboard-card w-full"
           appearance="outlined"
           (click)="navigate('/gwt-new-zealand')"
           (keydown.enter)="navigate('/gwt-new-zealand')"
           (keydown.space)="navigate('/gwt-new-zealand'); $event.preventDefault()"
         >
           <mat-card-header>
-            <mat-card-title>
-              <p class="mb-4">{{ t('new-zealand.title') }}</p></mat-card-title>
+            <mat-card-title>{{ t('new-zealand.title') }}</mat-card-title>
           </mat-card-header>
-          <img
-            mat-card-image
-            ngSrc="img/gwt-new-zealand/cover.jpg"
-            alt="Cover of Great Western Trail: New Zealand"
-            width="500"
-            height="500"
-          />
           <mat-card-content>
             <p class="mt-4">{{ t('new-zealand.description') }}</p>
           </mat-card-content>
         </mat-card>
 
         <mat-card
-          class="dashboard-card"
+          class="dashboard-card w-full"
           role="link"
           tabindex="0"
           (click)="navigate('/riffwelten')"
@@ -95,13 +70,6 @@
           <mat-card-header>
             <mat-card-title>{{ t('riffwelten.title') }}</mat-card-title>
           </mat-card-header>
-          <img
-            mat-card-image
-            ngSrc="img/riffwelten/cover.jpg"
-            [alt]="t('riffwelten.image-alt')"
-            width="700"
-            height="700"
-          />
           <mat-card-content>
             <p>{{ t('riffwelten.description') }}</p>
           </mat-card-content>
