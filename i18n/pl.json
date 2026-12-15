@@ -21,10 +21,17 @@
       "description": "Losuj budynki, zawiadowców stacji oraz opcjonalną zawartość Simmental, Brahman i Rails To The North.",
       "action": "Otwórz randomizer 2. edycji"
     },
+    "riffwelten": {
+      "title": "Shallow Sea",
+      "subtitle": "Shallow Sea",
+      "description": "Wylosuj 10 rodzajów żetonów życia morskiego używanych w grze.",
+      "image-alt": "Okładka gry planszowej Shallow Sea",
+      "action": "Otwórz randomizer Shallow Sea"
+    },
     "new-zealand": {
       "title": "Great Western Trail Nowa Zelandia",
-      "subtitle": "Great Western Trail: New Zealand",
-      "description": "Losuj neutralne budynki, żetony zawiadowców portu, budynki graczy i moduły budowania talii dla mapy Nowej Zelandii.",
+      "subtitle": "Great Western Trail: Nowa Zelandia",
+      "description": "Losuj budynki neutralne, żetony kapitanów portu, zestawy kart bonusów oraz strony budynków graczy dla Nowej Zelandii.",
       "action": "Otwórz randomizer Nowej Zelandii"
     }
   },
@@ -158,17 +165,53 @@
       }
     }
   },
+  "riffwelten": {
+      "app-title": "Randomizer przygotowania gry Shallow Sea",
+      "app-title-short": "Randomizer Shallow Sea",
+      "options-label": "Opcje",
+      "player-count-label": "Liczba graczy",
+      "player-label": "gracz",
+      "players-label": "graczy",
+      "copies-summary": "Do woreczka z żetonami życia morskiego włóż po {{count}} egzemplarze każdego wybranego rodzaju.",
+      "selection-heading": "Wybrane rodzaje żetonów życia morskiego",
+      "selected-list-label": "Wybrane rodzaje żetonów życia morskiego",
+      "new-setup-label": "Nowe przygotowanie",
+      "class-label": "Klasa {{class}}",
+      "copies-label": "{{count}} egzemplarze",
+      "class-summary-heading": "Podział według klas",
+      "class-count": "{{class}}: {{count}} / {{limit}}",
+      "setup-info-heading": "Przygotowanie gry",
+      "pouch-setup-heading": "Przygotuj woreczki",
+      "coral-pouch-setup": "Potasuj wszystkie 76 żetonów koralowców i włóż je do woreczka koralowców.",
+      "fish-pouch-setup": "Włóż do woreczka {{each}} ryb w każdym z 4 kolorów (łącznie {{total}}). Umieść woreczek pod woreczkiem koralowców; pozostałe ryby odłóż do pudełka.",
+      "sealife-pouch-setup": "Włóż do woreczka po {{perType}} żetony każdego z 10 wybranych rodzajów życia morskiego (łącznie {{total}}). Umieść go pod woreczkiem ryb; pozostałe żetony odłóż do pudełka.",
+      "pool-setup-heading": "Przygotuj pule",
+      "coral-pool-setup": "Dobierz 5 żetonów koralowców i połóż je odkryte obok woreczka koralowców.",
+      "fish-pool-setup": "Dobierz 5 ryb i połóż po jednej pod każdym żetonem koralowca. W pierwszej grze dopasuj ich kolory.",
+      "sealife-pool-setup": "Dobierz 5 żetonów życia morskiego i połóż je odkryte obok woreczka.",
+      "ecosystem-card-setup": "Wybierz po 1 pomarańczowej i niebieskiej karcie ekosystemu i połóż je odkryte obok pul. W pierwszej grze instrukcja zaleca Cryptic Coloration (pomarańczowa nr 1) i Bountiful Caves (niebieska nr 2); pozostałe karty odłóż do pudełka.",
+      "family-mode-setup": "W trybie rodzinnym przygotuj grę standardowo, ale bez kart ekosystemu.",
+      "player-setup-heading": "Przygotuj graczy",
+      "player-pieces-setup": "Każdy gracz bierze 1 planszę oceanu i 5 muszelek: 2 połóż na planszy, a 3 połóż obok. Niewykorzystane muszelki odłóż do pudełka.",
+      "solo-mode-setup": "W trybie solo połóż kartę Lionfish obok swojej planszy oceanu.",
+      "first-player-setup": "Pierwszy ruch wykonuje osoba, która ostatnio widziała rybę w oceanie. Gra toczy się zgodnie z ruchem wskazówek zegara.",
+      "initial-sealife-draft": "Zaczynając od ostatniego gracza, każdy bierze 1 żeton życia morskiego z puli i kładzie go odkrytego na dowolnym pustym polu swojej planszy oceanu. Gdy każdy wybierze żeton, uzupełnij pulę i rozpocznij grę.",
+    "guide-note-title": "Zalecenia instrukcji przygotowania",
+    "guide-note": "Instrukcja przygotowania zaleca najwyżej 2 rodzaje z A, 2 z B, 3 z C, 2 z D i 3 z E oraz dokładnie 1 rodzaj z F. Zaleca także zrównoważoną mieszankę rodzajów wymagających żetonów koralowców i ryb. Ta równowaga jest opcjonalna i nie jest wymuszana przez randomizer."
+  },
   "new-zealand": {
     "app-title": "Randomizator przygotowania gry Great Western Trail: Nowa Zelandia",
     "app-title-short": "Randomizator GWT NZ",
+    "options-label": "Opcje",
+    "player-count-select-label": "Wybierz",
+    "players-label": "Graczy",
+    "btn-setup-label": "Nowa konfiguracja",
     "neutral-buildings-label": "Kolejność budynków neutralnych",
     "harbor-masters-label": "Żetony kapitanów portu",
+    "harbor-master-alt": "Żeton kapitana portu {{number}}",
     "deckbuilding-modules-label": "Zestawy kart bonusów",
-    "further-setup-steps-label": "Dalsze kroki przygotowania:",
     "player-buildings-label": "Budynki prywatne",
-    "players-label": "Graczy",
-    "player-count-label": "Liczba graczy",
-    "player-count-select-label": "Wybierz",
+    "further-setup-steps-label": "Dalsze kroki przygotowania:",
     "further-steps-step1": "Z zasobów Wellington wyciągnij po 1 żetonie każdego typu pracownika (z A na odwrocie) i połóż te 4 odkryte żetony pracowników na odpowiednich polach w górnym rzędzie rynku pracy.",
     "further-steps-step2": "Następnie, w zależności od liczby graczy, wylosuj odpowiednią liczbę żetonów A z zasobów Wellington:",
     "further-steps-step21": "Grając w 2 osoby: wylosuj 12 żetonów.",
@@ -196,15 +239,6 @@
     "further-steps-step111": "pierwszy gracz: 7 funtów, 4 karty oraz 1 żeton wymiany",
     "further-steps-step112": "drugi gracz: 8 funtów, 5 kart oraz 1 żeton wymiany",
     "further-steps-step113": "trzeci gracz: 9 funtów, 6 kart oraz 1 żeton wymiany",
-    "further-steps-step114": "czwarty gracz: 10 funtów, 7 kart oraz 1 żeton wymiany",
-    "creator-prefix": "aplikacja opracowana przez",
-    "options-label": "Opcje",
-    "btn-setup-label": "Nowa konfiguracja",
-    "en-language-label": "EN",
-    "de-language-label": "DE",
-    "pl-language-label": "PL",
-    "messages": {
-      "update-available": "Dostępna aktualizacja"
-    }
+    "further-steps-step114": "czwarty gracz: 10 funtów, 7 kart oraz 1 żeton wymiany"
   }
 }
