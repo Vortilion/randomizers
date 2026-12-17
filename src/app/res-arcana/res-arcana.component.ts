@@ -71,10 +71,12 @@ export class ResArcanaComponent {
   );
 
   constructor() {
-    const savedLuxEtTenebrae =
-      this.storageService.get<unknown>('rar-useLuxEtTenebrae');
-    const savedPerlaeImperii =
-      this.storageService.get<unknown>('rar-usePerlaeImperii');
+    const savedLuxEtTenebrae = this.storageService.get<unknown>(
+      'rar-useLuxEtTenebrae',
+    );
+    const savedPerlaeImperii = this.storageService.get<unknown>(
+      'rar-usePerlaeImperii',
+    );
     const savedPlayerCount = this.storageService.getNumber('rar-playerCount');
 
     if (typeof savedLuxEtTenebrae === 'boolean') {
@@ -91,12 +93,11 @@ export class ResArcanaComponent {
     ) {
       this.playerCount.set(savedPlayerCount);
     }
+
+    this.randomizeSetup();
   }
 
-  onExpansionChange(
-    expansion: 'lux' | 'perlae',
-    checked: boolean,
-  ): void {
+  onExpansionChange(expansion: 'lux' | 'perlae', checked: boolean): void {
     if (expansion === 'lux') {
       this.useLuxEtTenebrae.set(checked);
       this.storageService.set('rar-useLuxEtTenebrae', checked);

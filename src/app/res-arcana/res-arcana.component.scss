@@ -7,8 +7,7 @@
   color: #fff7e8;
 }
 
-.options-panel,
-.empty-state {
+.options-panel {
   background: #fff7e8;
   border: 1px solid #e5c99f;
   color: #3a2a1b;
@@ -67,11 +66,6 @@
 
 .setup-actions button {
   width: 100%;
-}
-
-.empty-state {
-  border-radius: 0.75rem;
-  padding: 1rem;
 }
 
 @media (min-width: 600px) {

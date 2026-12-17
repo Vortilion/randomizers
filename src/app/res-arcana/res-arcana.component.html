@@ -1,6 +1,9 @@
 <ng-container *transloco="let t; read: 'resarcana'">
   <div class="res-arcana-component flex min-h-screen flex-col">
-    <app-page-header [dashboardRoute]="'/'" [titlePrefix]="'resarcana.'"></app-page-header>
+    <app-page-header
+      [dashboardRoute]="'/'"
+      [titlePrefix]="'resarcana.'"
+    ></app-page-header>
 
     <main class="flex-1 px-4 py-6 xSmall:px-8">
       <div class="mx-auto max-w-5xl">
@@ -9,80 +12,83 @@
           aria-labelledby="options-heading"
         >
           <h2 id="options-heading" class="mb-4 text-xl font-semibold">
-            {{ t('options-label') }}
+            {{ t("options-label") }}
           </h2>
 
           <fieldset class="mb-5">
-            <legend class="mb-2 font-semibold">{{ t('expansions-label') }}</legend>
+            <legend class="mb-2 font-semibold">
+              {{ t("expansions-label") }}
+            </legend>
             <div class="expansion-options flex flex-wrap gap-x-6 gap-y-2">
               <mat-slide-toggle
                 color="primary"
                 [checked]="useLuxEtTenebrae()"
                 (change)="onExpansionChange('lux', $event.checked)"
               >
-                {{ t('lux-et-tenebrae-label') }}
+                {{ t("lux-et-tenebrae-label") }}
               </mat-slide-toggle>
               <mat-slide-toggle
                 color="primary"
                 [checked]="usePerlaeImperii()"
                 (change)="onExpansionChange('perlae', $event.checked)"
               >
-                {{ t('perlae-imperii-label') }}
+                {{ t("perlae-imperii-label") }}
               </mat-slide-toggle>
             </div>
           </fieldset>
 
           <mat-form-field appearance="outline">
-            <mat-label>{{ t('player-count-label') }}</mat-label>
+            <mat-label>{{ t("player-count-label") }}</mat-label>
             <mat-select
               [value]="playerCount()"
               (selectionChange)="onPlayerCountChange($event)"
             >
               @for (option of playerCountOptions(); track option.value) {
                 <mat-option [value]="option.value">
-                  {{ option.label }} {{ t('players-label') }}
+                  {{ option.label }} {{ t("players-label") }}
                 </mat-option>
               }
             </mat-select>
           </mat-form-field>
 
           <p class="text-sm">
-            {{ t('monument-count-summary', { count: monumentCount() }) }}
+            {{ t("monument-count-summary", { count: monumentCount() }) }}
           </p>
           <p class="mt-1 text-sm">
-            {{ t('places-count-summary', { count: placesCount() }) }}
+            {{ t("places-count-summary", { count: placesCount() }) }}
           </p>
         </section>
 
         <div class="setup-actions mb-5">
-          <h2 class="text-2xl font-semibold">{{ t('selection-heading') }}</h2>
-          <button mat-flat-button color="primary" type="button" (click)="randomizeSetup()">
-            {{ t('new-setup-label') }}
+          <h2 class="text-2xl font-semibold">{{ t("selection-heading") }}</h2>
+          <button
+            mat-flat-button
+            color="primary"
+            type="button"
+            (click)="randomizeSetup()"
+          >
+            {{ t("new-setup-label") }}
           </button>
         </div>
 
-        @if (selectedPlaces().length > 0) {
-          <section [attr.aria-label]="t('selected-list-label')">
-            <ul class="place-grid" aria-live="polite">
-              @for (place of selectedPlaces(); track place.name) {
-                <li
-                  class="place-card rounded-xl p-4"
-                  [class.place-card--orange]="place.color === 'orange'"
-                  [class.place-card--blue]="place.color === 'blue'"
-                >
-                  <span class="sr-only">
-                    {{ t(place.color + '-side-label') }}
-                  </span>
-                  <h3 class="place-card__name mt-2 text-xl font-bold">
-                    {{ t('places-of-power.' + place.name) }}
-                  </h3>
-                </li>
-              }
-            </ul>
-          </section>
-        } @else {
-          <p class="empty-state" aria-live="polite">{{ t('empty-state') }}</p>
-        }
+        <section [attr.aria-label]="t('selected-list-label')">
+          <ul class="place-grid" aria-live="polite">
+            @for (place of selectedPlaces(); track place.name) {
+              <li
+                class="place-card rounded-xl p-4"
+                [class.place-card--orange]="place.color === 'orange'"
+                [class.place-card--blue]="place.color === 'blue'"
+              >
+                <span class="sr-only">
+                  {{ t(place.color + "-side-label") }}
+                </span>
+                <h3 class="place-card__name mt-2 text-xl font-bold">
+                  {{ t("places-of-power." + place.name) }}
+                </h3>
+              </li>
+            }
+          </ul>
+        </section>
       </div>
     </main>
 
