@@ -1,0 +1,41 @@
+.earth-component {
+  --bg-color: #1c3442;
+  --mat-sys-primary: #ffd497;
+  --mat-sys-on-primary: #352416;
+  background:
+    radial-gradient(ellipse at 85% 0%, #85553d, transparent 52%),
+    linear-gradient(160deg, #395c70, #193c48 55%, #1a3033);
+  color: #fff9eb;
+}
+
+.setup-panel {
+  background: #fff6e8;
+  color: #283d47;
+}
+
+.options {
+  --mat-form-field-outlined-disabled-label-text-color: #858585;
+  --mat-form-field-outlined-disabled-outline-color: #aaaaaa;
+  --mat-select-disabled-trigger-text-color: #858585;
+  --mat-select-disabled-arrow-color: #858585;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.player-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+}
+
+.card-list {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+
+dt {
+  margin-top: 0.75rem;
+  font-weight: 600;
+}

@@ -35,6 +35,8 @@ body {
 }
 
 .options-panel,
+.earth-options-panel,
+.earth-select-panel,
 .randomizer-select-panel,
 .argentina-select-panel,
 .second-edition-select-panel,
@@ -53,6 +55,23 @@ body {
   --mat-sys-on-surface-variant: #35544e;
   --mat-sys-outline: #58716a;
   --mat-sys-outline-variant: #c5ddd6;
+}
+
+.earth-options-panel,
+.earth-select-panel {
+  --mat-sys-primary: #315d75;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #d3e2e8;
+  --mat-sys-on-primary-container: #203d4c;
+  --mat-sys-surface: #fff6e8;
+  --mat-sys-surface-container: #fff6e8;
+  --mat-sys-surface-container-high: #f7ead9;
+  --mat-sys-surface-container-highest: #f1e2cf;
+  --mat-sys-surface-variant: #e9e2d6;
+  --mat-sys-on-surface: #283d47;
+  --mat-sys-on-surface-variant: #495e67;
+  --mat-sys-outline: #60757c;
+  --mat-sys-outline-variant: #b7c5c6;
 }
 
 .argentina-select-panel {

@@ -9,6 +9,8 @@ Current sub-applications:
 - `GWT New Zealand` at `/randomizers/gwt-new-zealand`
 - `Shallow Sea (Riffwelten)` at `/randomizers/shallow-sea`
 - `Res Arcana` at `/randomizers/res-arcana`
+- `Earth (Erde)` at `/randomizers/earth`
+- `Cartographers (Der Kartograph)` at `/randomizers/kartograph`
 
 ## Stack
 
@@ -49,6 +51,8 @@ The application uses a parent route at `/randomizers`:
 - `/randomizers/gwt-new-zealand`: Great Western Trail New Zealand randomizer
 - `/randomizers/shallow-sea`: Shallow Sea (Riffwelten) randomizer
 - `/randomizers/res-arcana`: Res Arcana randomizer
+- `/randomizers/earth`: Earth setup randomizer (solo and 2–5 players)
+- `/randomizers/kartograph`: Cartographers base-game map side and scoring-card setup randomizer
 
 ## Deployment
 

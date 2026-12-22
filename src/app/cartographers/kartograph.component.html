@@ -1,0 +1,65 @@
+<ng-container *transloco="let t; read: 'kartograph'">
+  <div class="kartograph-component flex min-h-screen flex-col">
+    <app-page-header [dashboardRoute]="'/'" [titlePrefix]="'kartograph.'" />
+
+    <main class="flex-1 px-4 py-6 xSmall:px-8">
+      <div class="mx-auto max-w-5xl">
+        <div class="setup-actions mb-5">
+          <h1 class="text-2xl font-semibold">{{ t('selection-heading') }}</h1>
+          <button mat-flat-button type="button" (click)="randomizeSetup()">
+            {{ t('new-setup-label') }}
+          </button>
+        </div>
+
+        <div aria-live="polite" aria-atomic="true">
+          <section class="setup-panel mb-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="map-heading">
+            <h2 id="map-heading" class="text-xl font-semibold">{{ t('map-heading') }}</h2>
+            <p>{{ t('map-side', { side: setup().mapSide }) }}</p>
+            <p class="mt-2 text-sm">{{ t('map-hint') }}</p>
+          </section>
+
+          <section aria-labelledby="cards-heading">
+            <h2 id="cards-heading" class="mb-4 text-xl font-semibold">{{ t('cards-heading') }}</h2>
+            <ul class="card-grid">
+              @for (card of setup().cards; track card.category; let index = $index) {
+                <li
+                  class="scoring-card rounded-xl p-4"
+                  [class.scoring-card--forest]="card.category === 'forest'"
+                  [class.scoring-card--water-farm]="card.category === 'water-farm'"
+                  [class.scoring-card--village]="card.category === 'village'"
+                  [class.scoring-card--general]="card.category === 'general'"
+                >
+                  <p class="text-sm">{{ t('decree', { decree: decrees[index] }) }}</p>
+                  <h3 class="mt-2 text-xl font-bold">{{ t('cards.' + card.id) }}</h3>
+                  <p class="text-sm">{{ t('categories.' + card.category) }}</p>
+                </li>
+              }
+            </ul>
+            <p class="mt-3 text-sm">{{ t('card-names-note') }}</p>
+          </section>
+        </div>
+
+        <section class="setup-panel mt-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="season-heading">
+          <h2 id="season-heading" class="text-xl font-semibold">{{ t('season-heading') }}</h2>
+          <ul class="season-list">
+            <li>{{ t('spring') }}</li>
+            <li>{{ t('summer') }}</li>
+            <li>{{ t('autumn') }}</li>
+            <li>{{ t('winter') }}</li>
+          </ul>
+        </section>
+
+        <section class="setup-panel mt-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="remaining-heading">
+          <h2 id="remaining-heading" class="text-xl font-semibold">{{ t('remaining-heading') }}</h2>
+          <ul class="list-disc space-y-2 pl-6">
+            <li>{{ t('remaining-cards') }}</li>
+            <li>{{ t('exploration-deck') }}</li>
+            <li>{{ t('ambush-deck') }}</li>
+            <li>{{ t('skills') }}</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <app-page-footer />
+  </div>
+</ng-container>

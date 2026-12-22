@@ -41,5 +41,17 @@ export const routes: Routes = [
         (component) => component.ResArcanaComponent,
       ),
   },
+  {
+    path: 'earth',
+    loadComponent: () =>
+      import('./earth/earth.component').then((component) => component.EarthComponent),
+  },
+  {
+    path: 'kartograph',
+    loadComponent: () =>
+      import('./cartographers/kartograph.component').then(
+        (component) => component.KartographComponent,
+      ),
+  },
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];

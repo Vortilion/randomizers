@@ -1,0 +1,121 @@
+<ng-container *transloco="let t; read: 'earth'">
+  <div class="earth-component flex min-h-screen flex-col">
+    <app-page-header [dashboardRoute]="'/'" [titlePrefix]="'earth.'" />
+
+    <main class="flex-1 px-4 py-6 xSmall:px-8">
+      <div class="mx-auto max-w-5xl">
+        <h1 class="mb-5 text-2xl font-semibold">{{ t('selection-heading') }}</h1>
+        <section class="setup-panel earth-options-panel mb-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="options-heading">
+          <h2 id="options-heading" class="mb-4 text-xl font-semibold">{{ t('options-heading') }}</h2>
+          <div class="options">
+            <mat-form-field appearance="outline">
+              <mat-label>{{ t('player-count') }}</mat-label>
+              <mat-select panelClass="earth-select-panel" [value]="playerCount()" (selectionChange)="setPlayerCount($event.value)">
+                @for (count of playerCounts; track count) {
+                  <mat-option [value]="count">{{ count }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>{{ t('mode') }}</mat-label>
+              <mat-select panelClass="earth-select-panel" [value]="effectiveMode()" [disabled]="playerCount() === 1" (selectionChange)="setMode($event.value)">
+                @for (option of modes; track option) {
+                  <mat-option [value]="option">{{ t('modes.' + option) }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <button mat-flat-button type="button" (click)="randomizeSetup()">
+              {{ t('randomize') }}
+            </button>
+          </div>
+          @if (playerCount() === 1) {
+            <p>{{ t('solo-standard') }}</p>
+          }
+        </section>
+
+        <div aria-live="polite" aria-atomic="true">
+          <section class="setup-panel mb-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="shared-heading">
+            <h2 id="shared-heading" class="mb-3 text-xl font-semibold">{{ t('shared-heading') }}</h2>
+            <p class="mb-4">
+              @if (playerCount() === 1) {
+                {{ t('solo-starting-player') }}
+              } @else {
+                {{ t('starting-player', { player: setup().startingPlayer }) }}
+              }
+            </p>
+            <h3 class="font-semibold">{{ t('fauna') }}</h3>
+            <ul class="card-list mb-4">
+              @for (card of setup().fauna; track $index) {
+                <li>{{ card }}</li>
+              }
+            </ul>
+            @if (effectiveMode() !== 'beginner') {
+              <h3 class="font-semibold">{{ t('ecosystems') }}</h3>
+              <ul class="card-list">
+                @for (card of setup().ecosystems; track $index) {
+                  <li>{{ card }}</li>
+                }
+              </ul>
+            } @else {
+              <p>{{ t('beginner-hint') }}</p>
+            }
+          </section>
+
+          <section aria-labelledby="players-heading">
+            <h2 id="players-heading" class="mb-2 text-xl font-semibold">{{ t('players-heading') }}</h2>
+            <p class="mb-4">{{ t(effectiveMode() === 'advanced' ? 'advanced-choice' : 'side-choice') }}</p>
+            <div class="player-grid">
+              @for (player of setup().players; track $index; let number = $index) {
+                <section class="setup-panel rounded-xl p-4" [attr.aria-labelledby]="'player-' + number">
+                  <h3 class="mb-3 text-lg font-bold" [id]="'player-' + number">
+                    {{ t('player', { player: number + 1 }) }}
+                  </h3>
+                  <dl>
+                    <dt>{{ t('islands') }}</dt>
+                    @for (card of player.islands; track $index) {
+                      <dd>{{ card[0] }} / {{ card[1] }}</dd>
+                    }
+                    <dt>{{ t('climates') }}</dt>
+                    @for (card of player.climates; track $index) {
+                      <dd>{{ card[0] }} / {{ card[1] }}</dd>
+                    }
+                    @if (effectiveMode() !== 'beginner') {
+                      <dt>{{ t('ecosystems') }}</dt>
+                      @for (card of player.ecosystems; track $index) {
+                        <dd>{{ card[0] }} / {{ card[1] }}</dd>
+                      }
+                    }
+                  </dl>
+                </section>
+              }
+            </div>
+          </section>
+        </div>
+
+        @if (playerCount() === 1) {
+          <section class="setup-panel mt-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="solo-heading">
+            <h2 id="solo-heading" class="mb-3 text-xl font-semibold">{{ t('solo-heading') }}</h2>
+            <ul class="list-disc space-y-2 pl-6">
+              <li>{{ t('solo-board') }}</li>
+              <li>{{ t('solo-difficulty') }}</li>
+              <li>{{ t('solo-gaia') }}</li>
+              <li>{{ t('solo-deck') }}</li>
+            </ul>
+          </section>
+        }
+
+        <section class="setup-panel mt-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="remaining-heading">
+          <h2 id="remaining-heading" class="mb-3 text-xl font-semibold">{{ t('remaining-heading') }}</h2>
+          <ul class="list-disc space-y-2 pl-6">
+            <li>{{ t('card-language') }}</li>
+            <li>{{ t('prepare-board') }}</li>
+            <li>{{ t('prepare-deck') }}</li>
+            <li>{{ t('prepare-players') }}</li>
+            <li>{{ t('starting-resources') }}</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <app-page-footer />
+  </div>
+</ng-container>

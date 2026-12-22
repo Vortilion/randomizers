@@ -1,0 +1,57 @@
+.kartograph-component {
+  --bg-color: #1a2b3c;
+  --mat-sys-primary: #f5ce83;
+  --mat-sys-on-primary: #362408;
+  background: linear-gradient(160deg, #30465c, #1d2c40 55%, #30242d);
+  color: #fff9eb;
+}
+
+.setup-panel {
+  background: #fff3dc;
+  color: #352b25;
+}
+
+.setup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+.scoring-card {
+  color: #fff9eb;
+  border: 1px solid #d3b88f;
+}
+
+.scoring-card--forest {
+  background: #245c39;
+}
+
+.scoring-card--water-farm {
+  background: #1d5276;
+}
+
+.scoring-card--village {
+  background: #83372f;
+}
+
+.scoring-card--general {
+  background: #63416e;
+}
+
+.season-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
