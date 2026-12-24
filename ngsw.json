@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1797940335514,
+  "timestamp": 1798108002991,
   "index": "https://vortilion.github.io/randomizers/index.html",
   "assetGroups": [
     {
@@ -11,26 +11,27 @@
         "ignoreVary": true
       },
       "urls": [
-        "https://vortilion.github.io/randomizers/chunk-3XVYTXGO.js",
-        "https://vortilion.github.io/randomizers/chunk-ALLLUAOK.js",
+        "https://vortilion.github.io/randomizers/chunk-3LE7M4ZI.js",
+        "https://vortilion.github.io/randomizers/chunk-A4TXYE2X.js",
+        "https://vortilion.github.io/randomizers/chunk-BODQIERA.js",
         "https://vortilion.github.io/randomizers/chunk-DVRXJNKP.js",
         "https://vortilion.github.io/randomizers/chunk-F3GM7NNH.js",
+        "https://vortilion.github.io/randomizers/chunk-F7TXV6JL.js",
         "https://vortilion.github.io/randomizers/chunk-LF62TTML.js",
         "https://vortilion.github.io/randomizers/chunk-NW6SKZON.js",
-        "https://vortilion.github.io/randomizers/chunk-PKH5X4MY.js",
+        "https://vortilion.github.io/randomizers/chunk-ODLST4HW.js",
         "https://vortilion.github.io/randomizers/chunk-QYPBIHZA.js",
-        "https://vortilion.github.io/randomizers/chunk-RFASLZUW.js",
-        "https://vortilion.github.io/randomizers/chunk-V3332CQD.js",
+        "https://vortilion.github.io/randomizers/chunk-QZMSHKSQ.js",
+        "https://vortilion.github.io/randomizers/chunk-UKYKMITL.js",
         "https://vortilion.github.io/randomizers/chunk-VG3OWKZR.js",
         "https://vortilion.github.io/randomizers/chunk-WRQTHNYD.js",
         "https://vortilion.github.io/randomizers/chunk-X5YSWQ64.js",
         "https://vortilion.github.io/randomizers/chunk-XJA2VWUR.js",
-        "https://vortilion.github.io/randomizers/chunk-YICAY5JT.js",
         "https://vortilion.github.io/randomizers/favicon.ico",
         "https://vortilion.github.io/randomizers/index.html",
-        "https://vortilion.github.io/randomizers/main-674DQKOG.js",
+        "https://vortilion.github.io/randomizers/main-PW4GXTYY.js",
         "https://vortilion.github.io/randomizers/manifest.webmanifest",
-        "https://vortilion.github.io/randomizers/styles-E6E2RZQ4.css"
+        "https://vortilion.github.io/randomizers/styles-PTA2BSN6.css"
       ],
       "patterns": []
     },
@@ -81,21 +82,22 @@
   "dataGroups": [],
   "hashTable": {
     "https://vortilion.github.io/randomizers/apple-touch-icon.png": "19623438bf0af0a7254b6a9ae7cfadaeec05fcd1",
-    "https://vortilion.github.io/randomizers/chunk-3XVYTXGO.js": "0ae012ceb04a6eb55a4cdddddc55904d089b3a20",
-    "https://vortilion.github.io/randomizers/chunk-ALLLUAOK.js": "07cda945a18420820aebbad52c5d238b1e6f17ab",
+    "https://vortilion.github.io/randomizers/chunk-3LE7M4ZI.js": "f5342fa35a62eefea0b6b51ba1133f31c91d70d9",
+    "https://vortilion.github.io/randomizers/chunk-A4TXYE2X.js": "6f91bc97cfd7d1e9c17ce301919255d17c544ecc",
+    "https://vortilion.github.io/randomizers/chunk-BODQIERA.js": "4fbff7a3be53c972c39a1ada126db936ebd429ff",
     "https://vortilion.github.io/randomizers/chunk-DVRXJNKP.js": "0a27a1010a3dd3b0fee31c86dd453f8382e8a284",
     "https://vortilion.github.io/randomizers/chunk-F3GM7NNH.js": "1e9c889d2e31c1f3a796d7f4ab567da42c599898",
+    "https://vortilion.github.io/randomizers/chunk-F7TXV6JL.js": "fb036b1cf4bfef5707e84a8ab8279347c318d4c8",
     "https://vortilion.github.io/randomizers/chunk-LF62TTML.js": "7271526a633f49713fdef31fe93013a99559b6b9",
     "https://vortilion.github.io/randomizers/chunk-NW6SKZON.js": "65e7bd651c57782f6d3ddfb4b63a8781fa271df4",
-    "https://vortilion.github.io/randomizers/chunk-PKH5X4MY.js": "3c46fa4626fb464a364672a65e1a58c1979447d2",
+    "https://vortilion.github.io/randomizers/chunk-ODLST4HW.js": "a531c90f02af025664d746444f5fa3294ff0b217",
     "https://vortilion.github.io/randomizers/chunk-QYPBIHZA.js": "8e5fd23d9c34057c7e47cfc980e60bed16639185",
-    "https://vortilion.github.io/randomizers/chunk-RFASLZUW.js": "6b8586737566a39d236009dc557307d4fbc0a19c",
-    "https://vortilion.github.io/randomizers/chunk-V3332CQD.js": "6f42e2c2846a7f03ebd503fe1d5f19acec447273",
+    "https://vortilion.github.io/randomizers/chunk-QZMSHKSQ.js": "caffc2d52d27a4a2b4cb773481d3c1d6fae8f38b",
+    "https://vortilion.github.io/randomizers/chunk-UKYKMITL.js": "4fb15fe120f16bb684a7e216e40c74d668a9bee1",
     "https://vortilion.github.io/randomizers/chunk-VG3OWKZR.js": "a71ae46c06bc5175ebf9e6b21a9cb7a975847f62",
     "https://vortilion.github.io/randomizers/chunk-WRQTHNYD.js": "793a3d1c070405a93f69aa8dedb1b232bf660b38",
     "https://vortilion.github.io/randomizers/chunk-X5YSWQ64.js": "98e4ed811bfe4e56722172b26f119d15c85e08df",
     "https://vortilion.github.io/randomizers/chunk-XJA2VWUR.js": "12ed7155eb840f9b6474c228cd31e28f19c84c85",
-    "https://vortilion.github.io/randomizers/chunk-YICAY5JT.js": "b45e53eff904248bfbd00b51c072fe9c9f8d85a2",
     "https://vortilion.github.io/randomizers/favicon-16x16.png": "51d85bfd0c7f291e87cc26dbbbaf9a47624682ac",
     "https://vortilion.github.io/randomizers/favicon-32x32.png": "530c7e60fddb65c0ff65769961c4971768b4fa8b",
     "https://vortilion.github.io/randomizers/favicon.ico": "f7357adb0a60cd0d29878becb72db669d9b3cec1",
@@ -128,10 +130,10 @@
     "https://vortilion.github.io/randomizers/img/gwt-second-edition/station-master-07.png": "e5b541bdcd58fe821011bcd0ec31b9c642a09cfe",
     "https://vortilion.github.io/randomizers/img/gwt-second-edition/station-master-08.png": "ea84b6e6f8c677ff8ddb0cd183b0f5f9b471d9f7",
     "https://vortilion.github.io/randomizers/img/gwt-second-edition/station-master-09.png": "4d5b1a0880aec27148b3b3e438e62a81d43fcda5",
-    "https://vortilion.github.io/randomizers/index.html": "3db896c54c4b78c662684456e91747191812c698",
-    "https://vortilion.github.io/randomizers/main-674DQKOG.js": "11fb800b48709b358e5abd066259818850df5161",
+    "https://vortilion.github.io/randomizers/index.html": "cacfb6766be17c4492d230a23eab97c08b53cc2f",
+    "https://vortilion.github.io/randomizers/main-PW4GXTYY.js": "c1400c4f621810a77f445e9a3d0759bd2adf39cf",
     "https://vortilion.github.io/randomizers/manifest.webmanifest": "508f5f45fef07b9dbb63625caff78b605adf6839",
-    "https://vortilion.github.io/randomizers/styles-E6E2RZQ4.css": "2e4ecce4ea65ec8ccfdf331de83835a6e5551373"
+    "https://vortilion.github.io/randomizers/styles-PTA2BSN6.css": "54088347a13b3f90461fd9b2deb2d393cf49ab26"
   },
   "navigationUrls": [
     {
