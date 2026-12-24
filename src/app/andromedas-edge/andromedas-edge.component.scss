@@ -1,0 +1,31 @@
+.andromedas-edge-component {
+  --mat-sys-primary: #d3b9ff;
+  --mat-sys-on-primary: #302048;
+  background:
+    radial-gradient(ellipse at 85% 0%, #634c7e, transparent 52%),
+    linear-gradient(160deg, #253c5a, #1a2843 55%, #171a32);
+  color: #fff9ff;
+}
+
+.setup-panel {
+  background: #f5f0ff;
+  color: #29233b;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.player-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+}
+
+.faction-list {
+  list-style: disc;
+  padding-left: 1.5rem;
+}

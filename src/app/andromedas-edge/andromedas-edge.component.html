@@ -1,0 +1,138 @@
+<ng-container *transloco="let t; read: 'andromedas-edge'">
+  <div class="andromedas-edge-component flex min-h-screen flex-col">
+    <app-page-header [dashboardRoute]="'/'" [titlePrefix]="'andromedas-edge.'" />
+
+    <main class="flex-1 px-4 py-6 xSmall:px-8">
+      <div class="mx-auto max-w-5xl">
+        <h1 class="mb-5 text-2xl font-semibold">{{ t('heading') }}</h1>
+        <section class="setup-panel andromedas-edge-options-panel mb-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="options-heading">
+          <h2 id="options-heading" class="mb-4 text-xl font-semibold">{{ t('options') }}</h2>
+          <div class="options">
+            <mat-form-field appearance="outline">
+              <mat-label>{{ t('player-count') }}</mat-label>
+              <mat-select panelClass="andromedas-edge-select-panel" [value]="playerCount()" (selectionChange)="setPlayerCount($event.value)">
+                @for (count of playerCounts; track count) {
+                  <mat-option [value]="count">{{ count }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            @if (playerCount() === 1) {
+              <mat-form-field appearance="outline">
+                <mat-label>{{ t('solo-difficulty') }}</mat-label>
+                <mat-select
+                  panelClass="andromedas-edge-select-panel"
+                  [value]="soloDifficulty()"
+                  (selectionChange)="setSoloDifficulty($event.value)"
+                >
+                  @for (difficulty of soloDifficulties; track difficulty) {
+                    <mat-option [value]="difficulty">{{ t('solo-difficulties.rank-' + difficulty) }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+            }
+            <button mat-flat-button type="button" (click)="randomizeSetup()">
+              {{ t('randomize') }}
+            </button>
+          </div>
+          <p>{{ t('faction-pool') }}</p>
+          @if (playerCount() === 1) {
+            <p class="mt-2">{{ t('solo-requires-expansion') }}</p>
+          }
+        </section>
+
+        <div aria-live="polite" aria-atomic="true">
+          @if (playerCount() === 1) {
+            <section class="setup-panel mb-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="solo-commander-heading">
+              <h2 id="solo-commander-heading" class="mb-3 text-xl font-semibold">{{ t('solo-commander-heading') }}</h2>
+              @if (soloCommanderTranslationKey(); as commanderKey) {
+                <p>{{ t('solo-commanders.' + commanderKey) }}</p>
+              }
+              <p>{{ t('solo-commander-rank', { difficulty: soloDifficulty() }) }}</p>
+            </section>
+          } @else {
+            <section class="setup-panel mb-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="starting-player-heading">
+              <h2 id="starting-player-heading" class="mb-3 text-xl font-semibold">{{ t('starting-player-heading') }}</h2>
+              <p>{{ t('starting-player', { player: setup().startingPlayer }) }}</p>
+            </section>
+          }
+
+          <section aria-labelledby="factions-heading">
+            <h2 id="factions-heading" class="mb-2 text-xl font-semibold">{{ t('factions-heading') }}</h2>
+            <p class="mb-4">{{ t('choose-faction') }}</p>
+            <div class="player-grid">
+              @for (factions of setup().players; track $index; let number = $index) {
+                <section class="setup-panel rounded-xl p-4" [attr.aria-labelledby]="'player-' + number">
+                  <h3 class="mb-3 text-lg font-bold" [id]="'player-' + number">
+                    {{ t('player', { player: number + 1 }) }}
+                  </h3>
+                  <ul class="faction-list">
+                    @for (faction of factions; track $index) {
+                      <li>{{ t('factions.' + factionTranslationKeys[faction]) }}</li>
+                    }
+                  </ul>
+                </section>
+              }
+            </div>
+          </section>
+        </div>
+
+        <section class="setup-panel mt-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="board-setup-heading">
+          <h2 id="board-setup-heading" class="mb-3 text-xl font-semibold">{{ t('board-setup-heading') }}</h2>
+          <ol class="list-decimal space-y-2 pl-6">
+            <li>{{ t(playerCount() === 1 ? 'board-events-solo' : 'board-events') }}</li>
+            <li>{{ t('board-sectors', { planets: playerCount() === 1 ? 4 : playerCount() * 2 }) }}</li>
+            <li>{{ t('board-moons') }}</li>
+            <li>{{ t('board-threats') }}</li>
+            <li>{{ t('board-duration') }}</li>
+            <li>{{ t('board-modules') }}</li>
+            <li>{{ t('board-progress') }}</li>
+            <li>{{ t('board-supply') }}</li>
+          </ol>
+        </section>
+
+        <section class="setup-panel mt-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="station-setup-heading">
+          <h2 id="station-setup-heading" class="mb-3 text-xl font-semibold">{{ t('station-setup-heading') }}</h2>
+          <ol class="list-decimal space-y-2 pl-6">
+            <li>{{ t('station-material') }}</li>
+            <li>{{ t('station-faction') }}</li>
+            <li>{{ t('station-upgrades') }}</li>
+            <li>{{ t('station-progress') }}</li>
+            <li>{{ t('station-leaders') }}</li>
+            @if (playerCount() !== 1) {
+              <li>{{ t('station-scores') }}</li>
+            }
+          </ol>
+        </section>
+
+        @if (playerCount() === 1) {
+          <section class="setup-panel mt-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="collective-setup-heading">
+            <h2 id="collective-setup-heading" class="mb-3 text-xl font-semibold">{{ t('collective-setup-heading') }}</h2>
+            <ol class="list-decimal space-y-2 pl-6">
+              <li>{{ t('collective-station') }}</li>
+              <li>{{ t('collective-decks') }}</li>
+              <li>{{ t('collective-leaders') }}</li>
+              <li>{{ t('collective-progress') }}</li>
+              <li>{{ t('collective-probe') }}</li>
+              <li>{{ t('collective-replacements') }}</li>
+              <li>{{ t('collective-start') }}</li>
+            </ol>
+          </section>
+        }
+
+        <section class="setup-panel mt-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="variants-heading">
+          <h2 id="variants-heading" class="mb-3 text-xl font-semibold">{{ t('variants-heading') }}</h2>
+          <ul class="list-disc space-y-2 pl-6">
+            <li>{{ t('variant-destiny') }}</li>
+            @if (playerCount() === 1) {
+              <li>{{ t('variant-destiny-solo') }}</li>
+            }
+            <li>{{ t('variant-special-sectors') }}</li>
+            <li>{{ t('variant-void') }}</li>
+            <li>{{ t('variant-moons') }}</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <app-page-footer />
+  </div>
+</ng-container>

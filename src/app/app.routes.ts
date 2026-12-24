@@ -47,6 +47,13 @@ export const routes: Routes = [
       import('./earth/earth.component').then((component) => component.EarthComponent),
   },
   {
+    path: 'andromedas-edge',
+    loadComponent: () =>
+      import('./andromedas-edge/andromedas-edge.component').then(
+        (component) => component.AndromedasEdgeComponent,
+      ),
+  },
+  {
     path: 'kartograph',
     loadComponent: () =>
       import('./cartographers/kartograph.component').then(
