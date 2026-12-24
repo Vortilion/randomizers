@@ -60,7 +60,6 @@
         </section>
 
         <div class="setup-actions mb-5">
-          <h2 class="text-2xl font-semibold">{{ t("selection-heading") }}</h2>
           <button
             mat-flat-button
             color="primary"
@@ -71,6 +70,12 @@
           </button>
         </div>
 
+        <section class="options-panel mb-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="res-arcana-starting-player-heading" aria-live="polite">
+          <h2 id="res-arcana-starting-player-heading" class="mb-3 text-xl font-semibold">{{ t("starting-player-heading") }}</h2>
+          <p>{{ t("starting-player", { player: startingPlayer() }) }}</p>
+        </section>
+
+        <h2 class="text-2xl font-semibold">{{ t("selection-heading") }}</h2>
         <section [attr.aria-label]="t('selected-list-label')">
           <ul class="place-grid" aria-live="polite">
             @for (place of selectedPlaces(); track place.name) {

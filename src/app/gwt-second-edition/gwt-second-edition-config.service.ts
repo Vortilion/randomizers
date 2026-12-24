@@ -58,19 +58,23 @@ export class GwtSecondEditionConfigService {
     { title: '9', sides: [{ title: 'front', image: 'img/gwt-second-edition/station-master-09.png' }] },
   ];
 
+  expansionStationMasters: Tile[] = [
+    { title: '10', sides: [{ title: 'front', image: 'img/gwt-second-edition/station-master-10.png' }] },
+    { title: '11', sides: [{ title: 'front', image: 'img/gwt-second-edition/station-master-11.png' }] },
+  ];
+
   getRandomNeutralBuildingOrder(): Tile[] {
     return this.shuffleArray(this.neutralBuildings);
   }
 
   getRandomStationMasters(): Tile[] {
-    const selection: Tile[] = [];
-    const shuffledStationMasters = this.shuffleArray(this.stationMasters);
+    const useExpansion = this.useRailsToTheNorth();
+    const availableStationMasters = useExpansion
+      ? [...this.stationMasters, ...this.expansionStationMasters]
+      : this.stationMasters;
+    const selectionCount = useExpansion ? 7 : 5;
 
-    for (let index = 0; index < 5; index += 1) {
-      selection.push(shuffledStationMasters.pop() as Tile);
-    }
-
-    return selection;
+    return this.shuffleArray(availableStationMasters).slice(0, selectionCount);
   }
 
   getRandomPlayerBuildings(): Tile[] {

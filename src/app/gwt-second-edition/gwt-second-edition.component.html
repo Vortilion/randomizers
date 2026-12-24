@@ -64,6 +64,10 @@
                 <span>{{ t('btn-setup-label') }}</span>
               </button>
             </div>
+            <section class="options-panel mb-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="second-edition-starting-player-heading" aria-live="polite">
+              <h2 id="second-edition-starting-player-heading" class="mb-3 text-xl font-semibold">{{ t('starting-player-heading') }}</h2>
+              <p>{{ t('starting-player', { player: startingPlayer() }) }}</p>
+            </section>
             <mat-grid-list [cols]="isMax1280() ? 1 : 2" rowHeight="180px" gutterSize="5px">
               @if (randomNeutralBuildings().length > 0) {
                 <mat-grid-tile>
@@ -130,6 +134,11 @@
               </mat-card-header>
               <mat-card-content>
                 <ol class="list-decimal space-y-3 pl-5">
+                  <li>{{ t('further-steps-board') }}</li>
+                  @if (!useRailsToTheNorth()) {
+                    <li>{{ t('further-steps-station-masters') }}</li>
+                  }
+                  <li>{{ t('further-steps-bags') }}</li>
                   <li>
                     {{ t('further-steps-step1') }}
                     <ul class="list-disc space-y-1 pl-6">
@@ -212,6 +221,7 @@
                           }
                         </li>
                       }
+                      <li>{{ t('further-steps-step4-market-order') }}</li>
                       @if (useSimmental()) {
                         <li>
                           {{ t('further-steps-simmental2') }}
@@ -236,6 +246,19 @@
                     </li>
                   }
                   <li>
+                    {{ t('further-steps-player') }}
+                    <ul class="list-disc space-y-1 pl-6">
+                      @if (playerCount() < 4) {
+                        <li>{{ t('further-steps-player-marker') }}</li>
+                      }
+                      <li>{{ t('further-steps-player-buildings') }}</li>
+                    </ul>
+                  </li>
+                  <li>{{ t('further-steps-personal-deck') }}</li>
+                  @if (!useRailsToTheNorth()) {
+                    <li>{{ t('further-steps-start-contract') }}</li>
+                  }
+                  <li>
                     {{ t('further-steps-step6') }}
                     <ul class="list-disc space-y-1 pl-6">
                       <li>{{ t('further-steps-step61') }}</li>
@@ -253,16 +276,8 @@
                     </ul>
                   </li>
                   @if (useRailsToTheNorth()) {
-                    <li>
-                      {{ t('further-steps-step7') }}
-                    </li>
-                  }
-                  @if (useRailsToTheNorth()) {
-                    <li>
-                      {{ t('further-steps-step8') }}
-                    </li>
-                  }
-                  @if (useRailsToTheNorth()) {
+                    <li>{{ t('further-steps-step7') }}</li>
+                    <li>{{ t('further-steps-step8') }}</li>
                     <li>
                       {{ t('further-steps-step9') }}
                       <ul class="list-disc space-y-1 pl-6">
@@ -271,8 +286,6 @@
                         <li>{{ t('further-steps-step93') }}</li>
                       </ul>
                     </li>
-                  }
-                  @if (useRailsToTheNorth()) {
                     <li>
                       {{ t('further-steps-step10') }}
                       <ul class="list-disc space-y-1 pl-6">
@@ -282,21 +295,18 @@
                         <li>{{ t('further-steps-step104') }}</li>
                       </ul>
                     </li>
-                  }
-                  @if (useRailsToTheNorth()) {
                     <li>
                       {{ t('further-steps-step11') }}
                       <ul class="list-disc space-y-1 pl-6">
                         <li>{{ t('further-steps-step11_1') }}</li>
                         <li>{{ t('further-steps-step11_2') }}</li>
-                        @if (useSimmental()) {
-                          <li>
-                            {{ t('further-steps-step11_3') }}
-                          </li>
+                        @if (useSimmental() || useBrahman()) {
+                          <li>{{ t('further-steps-step11_3') }}</li>
                         }
                       </ul>
                     </li>
                   }
+                  <li>{{ t('further-steps-first-turn') }}</li>
                 </ol>
               </mat-card-content>
             </mat-card>

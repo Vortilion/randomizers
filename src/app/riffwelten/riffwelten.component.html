@@ -29,7 +29,6 @@
         </section>
 
         <div class="setup-actions mb-5">
-          <h2 class="text-2xl font-semibold">{{ t('selection-heading') }}</h2>
           <button
             mat-flat-button
             color="primary"
@@ -40,6 +39,14 @@
           </button>
         </div>
 
+        @if (startingPlayer(); as player) {
+          <section class="options-panel mb-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="riffwelten-starting-player-heading" aria-live="polite">
+            <h2 id="riffwelten-starting-player-heading" class="mb-3 text-xl font-semibold">{{ t('starting-player-heading') }}</h2>
+            <p>{{ t('starting-player', { player }) }}</p>
+          </section>
+        }
+
+        <h2 class="text-2xl font-semibold">{{ t('selection-heading') }}</h2>
         <section [attr.aria-label]="t('selected-list-label')">
           <ul class="tile-grid">
             @for (tile of selectedTypes(); track tile.id) {
@@ -98,7 +105,9 @@
             @if (playerCount() === 1) {
               <li>{{ t('solo-mode-setup') }}</li>
             }
-            <li>{{ t('first-player-setup') }}</li>
+            @if (playerCount() > 1) {
+              <li>{{ t('first-player-setup') }}</li>
+            }
             <li>{{ t('initial-sealife-draft') }}</li>
           </ul>
         </section>

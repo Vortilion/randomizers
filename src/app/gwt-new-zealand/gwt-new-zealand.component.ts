@@ -15,6 +15,7 @@ import type { Tile } from '../models/tile.model';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { PageHeaderComponent } from '../page-header/page-header.component';
 import { LocalStorageService } from '../shared/local-storage.service';
+import { randomStartingPlayer } from '../shared/random-starting-player';
 import { GwtNewZealandConfigService } from './gwt-new-zealand-config.service';
 
 const PLAYER_COUNT_STORAGE_KEY = 'gwt-nz-playerCount';
@@ -52,6 +53,7 @@ export class GwtNewZealandComponent {
   readonly randomHarborMasters = signal<Tile[]>([]);
   readonly randomPlayerBuildings = signal<Tile[]>([]);
   readonly randomDeckbuildingModules = signal<string[]>([]);
+  readonly startingPlayer = signal(1);
 
   readonly isXSmall = toSignal(
     this.responsive.observe(Breakpoints.XSmall).pipe(
@@ -85,9 +87,11 @@ export class GwtNewZealandComponent {
     const playerCount = Number(event.value);
     this.storage.setNumber(PLAYER_COUNT_STORAGE_KEY, playerCount);
     this.config.setPlayerCount(playerCount);
+    this.startingPlayer.set(randomStartingPlayer(playerCount));
   }
 
   randomizeSetup(): void {
+    this.startingPlayer.set(randomStartingPlayer(this.playerCount()));
     this.randomNeutralBuildings.set(
       this.config.getRandomNeutralBuildingOrder(),
     );

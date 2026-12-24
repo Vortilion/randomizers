@@ -1,36 +1,41 @@
 .second-edition-component {
-  --bg-color: #263b32;
-  --mat-sys-primary: #eddaa1;
-  --mat-sys-on-primary: #263b32;
+  --bg-color: #172536;
+  --mat-sys-primary: #f8e6c6;
+  --mat-sys-on-primary: #172536;
   background:
-    radial-gradient(circle at top right, rgb(241 232 190 / 75%), transparent 40%),
-    linear-gradient(180deg, #f0efd9 0%, #d8d6b3 48%, #b9c29a 100%);
-  color: #2e3b2b;
+    radial-gradient(circle at top right, rgb(213 229 233 / 85%), transparent 42%),
+    linear-gradient(180deg, #e5eef0 0%, #f2dfbf 48%, #dfbc8e 100%);
+  color: #253447;
 }
 
 .options-panel {
-  background-color: #f8f8ec;
-  border: 1px solid #bcc79d;
-  color: #2e3b2b;
-  --mat-sys-primary: #66763c;
+  background-color: #fff8eb;
+  border: 1px solid #c9a981;
+  color: #253447;
+  --mat-sys-primary: #87421f;
   --mat-sys-on-primary: #ffffff;
-  --mat-sys-primary-container: #e4e9ce;
-  --mat-sys-on-primary-container: #2e3b2b;
-  --mat-sys-surface: #f8f8ec;
-  --mat-sys-surface-container: #f8f8ec;
-  --mat-sys-surface-container-high: #eff0dc;
-  --mat-sys-surface-container-highest: #e4e8cf;
-  --mat-sys-surface-variant: #e4e8cf;
-  --mat-sys-on-surface: #2e3b2b;
-  --mat-sys-on-surface-variant: #4a5942;
-  --mat-sys-outline: #687653;
-  --mat-sys-outline-variant: #bcc79d;
+  --mat-sys-primary-container: #f5dec2;
+  --mat-sys-on-primary-container: #253447;
+  --mat-sys-surface: #fff8eb;
+  --mat-sys-surface-container: #fff8eb;
+  --mat-sys-surface-container-high: #f8ecd9;
+  --mat-sys-surface-container-highest: #f1dfc5;
+  --mat-sys-surface-variant: #f1dfc5;
+  --mat-sys-on-surface: #253447;
+  --mat-sys-on-surface-variant: #52606b;
+  --mat-sys-outline: #6c6259;
+  --mat-sys-outline-variant: #c9a981;
 }
 
 mat-card.setup-card {
-  background: #f8f8ec;
-  border: 1px solid #bcc79d;
-  color: #2e3b2b;
+  background: #fff8eb;
+  border: 1px solid #c9a981;
+  color: #253447;
+}
+
+.mat-grid-tile .mat-grid-tile-header {
+  background: #253a50;
+  color: #fff8eb;
 }
 
 .options-list {

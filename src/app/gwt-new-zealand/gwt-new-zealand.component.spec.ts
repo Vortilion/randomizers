@@ -4,8 +4,9 @@ import * as ngCore from '@angular/core';
 import { BrowserTestingModule, platformBrowserTesting } from '@angular/platform-browser/testing';
 import { ComponentFixture, TestBed, getTestBed } from '@angular/core/testing';
 import { BreakpointObserver } from '@angular/cdk/layout';
+import type { MatSelectChange } from '@angular/material/select';
 import { of } from 'rxjs';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { GwtNewZealandConfigService } from './gwt-new-zealand-config.service';
 import { GwtNewZealandComponent } from './gwt-new-zealand.component';
@@ -37,6 +38,8 @@ describe('GwtNewZealandComponent', () => {
   let component: GwtNewZealandComponent;
   let fixture: ComponentFixture<GwtNewZealandComponent>;
 
+  afterEach(() => vi.restoreAllMocks());
+
   beforeEach(async () => {
     await resolveComponentResources(() => Promise.resolve(''));
 
@@ -65,5 +68,17 @@ describe('GwtNewZealandComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('draws a starting player on count changes and on a new setup', () => {
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0.999);
+    for (const count of [4, 3, 2]) {
+      component.onPlayerCountChange({ value: count } as MatSelectChange);
+      expect(component.startingPlayer()).toBe(count);
+    }
+
+    random.mockReturnValue(0);
+    component.randomizeSetup();
+    expect(component.startingPlayer()).toBe(1);
   });
 });

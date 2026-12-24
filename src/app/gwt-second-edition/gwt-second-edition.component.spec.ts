@@ -5,8 +5,9 @@ import { BrowserTestingModule, platformBrowserTesting } from '@angular/platform-
 import { ComponentFixture, TestBed, getTestBed } from '@angular/core/testing';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatDialog } from '@angular/material/dialog';
+import type { MatSelectChange } from '@angular/material/select';
 import { of } from 'rxjs';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { GwtSecondEditionComponent } from './gwt-second-edition.component';
 import { LocalStorageService } from '../shared/local-storage.service';
@@ -44,6 +45,8 @@ describe('SecondEditionComponent', () => {
   let component: GwtSecondEditionComponent;
   let fixture: ComponentFixture<GwtSecondEditionComponent>;
 
+  afterEach(() => vi.restoreAllMocks());
+
   beforeEach(async () => {
     await resolveComponentResources(() => Promise.resolve(''));
 
@@ -73,5 +76,17 @@ describe('SecondEditionComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('draws a starting player on count changes and on a new setup', () => {
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0.999);
+    for (const count of [4, 3, 2]) {
+      component.onPlayerCountChange({ value: count } as MatSelectChange);
+      expect(component.startingPlayer()).toBe(count);
+    }
+
+    random.mockReturnValue(0);
+    component.randomizeSetup();
+    expect(component.startingPlayer()).toBe(1);
   });
 });

@@ -19,6 +19,7 @@ import type { Tile } from '../models/tile.model';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { PageHeaderComponent } from '../page-header/page-header.component';
 import { LocalStorageService } from '../shared/local-storage.service';
+import { randomStartingPlayer } from '../shared/random-starting-player';
 import { GwtSecondEditionConfigService } from './gwt-second-edition-config.service';
 import { VariantWarningDialogComponent } from './variant-warning-dialog.component';
 
@@ -49,6 +50,7 @@ export class GwtSecondEditionComponent {
   randomNeutralBuildings = signal<Tile[]>([]);
   randomPlayerBuildings = signal<Tile[]>([]);
   randomStationMasters = signal<Tile[]>([]);
+  startingPlayer = signal(1);
   playerCountList = signal<PlayerCountOption[]>([
     { label: '2', value: 2 },
     { label: '3', value: 3 },
@@ -122,6 +124,7 @@ export class GwtSecondEditionComponent {
     const playerCount = Number(event.value);
     this.storage.set('gwt2-playerCount', playerCount);
     this.applicationConfigService.setPlayerCount(playerCount);
+    this.startingPlayer.set(randomStartingPlayer(playerCount));
   }
 
   resetVariants(): void {
@@ -169,9 +172,11 @@ export class GwtSecondEditionComponent {
   onExpansionChange(event: MatSlideToggleChange): void {
     this.storage.set('gwt2-useRailsToTheNorth', event.checked);
     this.applicationConfigService.setUseRailsToTheNorth(event.checked);
+    this.randomStationMasters.set(this.applicationConfigService.getRandomStationMasters());
   }
 
   randomizeSetup(): void {
+    this.startingPlayer.set(randomStartingPlayer(this.playerCount()));
     this.randomNeutralBuildings.set(
       this.applicationConfigService.getRandomNeutralBuildingOrder(),
     );

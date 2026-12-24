@@ -1,11 +1,14 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { beforeEach, describe, expect, it } from 'vitest';
+import type { MatSelectChange } from '@angular/material/select';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LocalStorageService } from '../shared/local-storage.service';
 import { RiffweltenComponent } from './riffwelten.component';
 
 describe('RiffweltenComponent', () => {
   let component: RiffweltenComponent;
   let fixture: ComponentFixture<RiffweltenComponent>;
+
+  afterEach(() => vi.restoreAllMocks());
 
   beforeEach(async () => {
     TestBed.overrideComponent(RiffweltenComponent, {
@@ -52,5 +55,24 @@ describe('RiffweltenComponent', () => {
     expect(component.sealifeTileTotal()).toBe(40);
     expect(component.fishPerColor()).toBe(24);
     expect(component.fishTotal()).toBe(96);
+  });
+
+  it('draws a starting player for multiplayer and hides it in solo mode', () => {
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0.999);
+    const selectedTypes = component.selectedTypes();
+    for (const count of [2, 3, 4]) {
+      component.onPlayerCountChange({ value: count } as MatSelectChange);
+      expect(component.startingPlayer()).toBe(count);
+      expect(component.selectedTypes()).toBe(selectedTypes);
+    }
+
+    random.mockReturnValue(0);
+    component.randomizeSetup();
+    expect(component.startingPlayer()).toBe(1);
+
+    component.onPlayerCountChange({ value: 1 } as MatSelectChange);
+    expect(component.startingPlayer()).toBeNull();
+    component.randomizeSetup();
+    expect(component.startingPlayer()).toBeNull();
   });
 });

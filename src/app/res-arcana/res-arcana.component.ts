@@ -10,6 +10,7 @@ import type { PlaceOfPowerSide } from '../models/place-of-power-side.model';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { PageHeaderComponent } from '../page-header/page-header.component';
 import { LocalStorageService } from '../shared/local-storage.service';
+import { randomStartingPlayer } from '../shared/random-starting-player';
 import { ResArcanaConfigService } from './res-arcana-config.service';
 
 const MONUMENTS_BY_EXPANDED_PLAYER_COUNT: Readonly<Record<number, number>> = {
@@ -47,6 +48,7 @@ export class ResArcanaComponent {
   readonly useLuxEtTenebrae = signal(false);
   readonly usePerlaeImperii = signal(false);
   readonly playerCount = signal(2);
+  readonly startingPlayer = signal(1);
   readonly selectedPlaces = signal<PlaceOfPowerSide[]>([]);
 
   readonly hasExpansion = computed(
@@ -124,6 +126,7 @@ export class ResArcanaComponent {
   }
 
   randomizeSetup(): void {
+    this.startingPlayer.set(randomStartingPlayer(this.playerCount()));
     this.selectedPlaces.set(
       this.configService.randomizePlaces(
         this.useLuxEtTenebrae(),
@@ -135,6 +138,7 @@ export class ResArcanaComponent {
 
   private setPlayerCount(playerCount: number): void {
     this.playerCount.set(playerCount);
+    this.startingPlayer.set(randomStartingPlayer(playerCount));
     this.storageService.setNumber('rar-playerCount', playerCount);
   }
 }

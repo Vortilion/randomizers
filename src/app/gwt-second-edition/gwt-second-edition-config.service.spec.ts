@@ -156,6 +156,17 @@ describe('GwtSecondEditionConfigService', () => {
       expect(result.length).toBe(5);
     });
 
+    it('should return 7 unique station masters from both games with Rails to the North enabled', () => {
+      service.setUseRailsToTheNorth(true);
+
+      const result = service.getRandomStationMasters();
+      const titles = result.map((master) => master.title);
+
+      expect(result.length).toBe(7);
+      expect(new Set(titles).size).toBe(7);
+      expect(titles.every((title) => ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'].includes(title))).toBe(true);
+    });
+
     it('should return unique station masters', () => {
       const result = service.getRandomStationMasters();
       const titles = result.map((m) => m.title);

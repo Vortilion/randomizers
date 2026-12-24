@@ -34,6 +34,10 @@
                 <span>{{ t("btn-setup-label") }}</span>
               </button>
             </div>
+            <section class="options-panel mb-6 rounded-xl p-4 xSmall:p-6" aria-labelledby="argentina-starting-player-heading" aria-live="polite">
+              <h2 id="argentina-starting-player-heading" class="mb-3 text-xl font-semibold">{{ t('starting-player-heading') }}</h2>
+              <p>{{ t('starting-player', { player: startingPlayer() }) }}</p>
+            </section>
             <mat-grid-list
               [cols]="isMax1280() ? 1 : 2"
               rowHeight="180px"

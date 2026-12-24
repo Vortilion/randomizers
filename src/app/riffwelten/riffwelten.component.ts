@@ -10,6 +10,7 @@ import type { PlayerCountOption } from '../models/player-count-option.model';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { PageHeaderComponent } from '../page-header/page-header.component';
 import { LocalStorageService } from '../shared/local-storage.service';
+import { randomStartingPlayer } from '../shared/random-starting-player';
 import {
   RiffweltenConfigService,
   SEALIFE_CLASSES,
@@ -50,6 +51,7 @@ export class RiffweltenComponent {
     { label: '4', value: 4 },
   ];
   readonly playerCount = signal(2);
+  readonly startingPlayer = signal<number | null>(null);
   readonly selectedTypes = signal<SealifeType[]>([]);
   readonly sealifeTilesPerType = computed(() =>
     this.playerCount() <= 2 ? 2 : this.playerCount(),
@@ -72,7 +74,12 @@ export class RiffweltenComponent {
     const savedPlayerCount = this.storageService.getNumber(
       'riffwelten-playerCount',
     );
-    if (savedPlayerCount !== null && savedPlayerCount >= 1 && savedPlayerCount <= 4) {
+    if (
+      savedPlayerCount !== null &&
+      Number.isInteger(savedPlayerCount) &&
+      savedPlayerCount >= 1 &&
+      savedPlayerCount <= 4
+    ) {
       this.playerCount.set(savedPlayerCount);
     }
 
@@ -87,9 +94,16 @@ export class RiffweltenComponent {
 
     this.playerCount.set(playerCount);
     this.storageService.setNumber('riffwelten-playerCount', playerCount);
+    this.drawStartingPlayer();
   }
 
   randomizeSetup(): void {
+    this.drawStartingPlayer();
     this.selectedTypes.set(this.configService.randomizeSealifeTypes());
+  }
+
+  private drawStartingPlayer(): void {
+    const playerCount = this.playerCount();
+    this.startingPlayer.set(playerCount === 1 ? null : randomStartingPlayer(playerCount));
   }
 }

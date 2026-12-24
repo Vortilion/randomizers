@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { MatSelectChange } from '@angular/material/select';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LocalStorageService } from '../shared/local-storage.service';
 import { ResArcanaComponent } from './res-arcana.component';
 
@@ -21,6 +22,8 @@ describe('ResArcanaComponent', () => {
       savedValues.set(key, value);
     }),
   };
+
+  afterEach(() => vi.restoreAllMocks());
 
   beforeEach(async () => {
     savedValues.clear();
@@ -64,5 +67,21 @@ describe('ResArcanaComponent', () => {
 
     expect(component.playerCount()).toBe(4);
     expect(storage.setNumber).toHaveBeenCalledWith('rar-playerCount', 4);
+  });
+
+  it('draws a starting player for the current player count and on a new setup', () => {
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0.999);
+    component.onExpansionChange('lux', true);
+    for (const count of [2, 3, 4, 5]) {
+      component.onPlayerCountChange({ value: count } as MatSelectChange);
+      expect(component.startingPlayer()).toBe(count);
+    }
+
+    component.onExpansionChange('lux', false);
+    expect(component.startingPlayer()).toBe(4);
+
+    random.mockReturnValue(0);
+    component.randomizeSetup();
+    expect(component.startingPlayer()).toBe(1);
   });
 });

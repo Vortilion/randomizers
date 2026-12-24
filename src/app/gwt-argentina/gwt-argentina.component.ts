@@ -15,6 +15,7 @@ import { GwtArgentinaConfigService } from './gwt-argentina-config.service';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { PageHeaderComponent } from '../page-header/page-header.component';
 import { LocalStorageService } from '../shared/local-storage.service';
+import { randomStartingPlayer } from '../shared/random-starting-player';
 
 @Component({
   selector: 'app-gwt-argentina',
@@ -40,6 +41,7 @@ export class GwtArgentinaComponent {
   randomPlayerBuildings = signal<Tile[]>([]);
   randomStationMasters = signal<Tile[]>([]);
   randomCities = signal<Tile[]>([]);
+  startingPlayer = signal(1);
   playerCountList = signal<PlayerCountOption[]>([
     { label: '2', value: 2 },
     { label: '3', value: 3 },
@@ -77,9 +79,11 @@ export class GwtArgentinaComponent {
     const playerCount = Number(event.value);
     this.storageService.setNumber('rar-playerCount', playerCount);
     this.applicationConfigService.setPlayerCount(playerCount);
+    this.startingPlayer.set(randomStartingPlayer(playerCount));
   }
 
   randomizeSetup(): void {
+    this.startingPlayer.set(randomStartingPlayer(this.playerCount()));
     this.randomNeutralBuildings.set(
       this.applicationConfigService.getRandomNeutralBuildingOrder(),
     );
