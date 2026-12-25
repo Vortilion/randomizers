@@ -11,7 +11,7 @@ import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { PageHeaderComponent } from '../page-header/page-header.component';
 import { LocalStorageService } from '../shared/local-storage.service';
 import { randomStartingPlayer } from '../shared/random-starting-player';
-import { ResArcanaConfigService } from './res-arcana-config.service';
+import { randomizePlaces } from './res-arcana-setup';
 
 const MONUMENTS_BY_EXPANDED_PLAYER_COUNT: Readonly<Record<number, number>> = {
   2: 7,
@@ -42,7 +42,6 @@ const PLACES_BY_EXPANDED_PLAYER_COUNT: Readonly<Record<number, number>> = {
   styleUrl: './res-arcana.component.scss',
 })
 export class ResArcanaComponent {
-  private readonly configService = inject(ResArcanaConfigService);
   private readonly storageService = inject(LocalStorageService);
 
   readonly useLuxEtTenebrae = signal(false);
@@ -128,7 +127,7 @@ export class ResArcanaComponent {
   randomizeSetup(): void {
     this.startingPlayer.set(randomStartingPlayer(this.playerCount()));
     this.selectedPlaces.set(
-      this.configService.randomizePlaces(
+      randomizePlaces(
         this.useLuxEtTenebrae(),
         this.usePerlaeImperii(),
         this.placesCount(),

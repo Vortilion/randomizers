@@ -1,18 +1,17 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  RiffweltenConfigService,
+  randomizeSealifeTypes,
   SEALIFE_CLASSES,
   SEALIFE_CLASS_LIMITS,
   SEALIFE_TYPES,
-} from './riffwelten-config.service';
+} from './riffwelten-setup';
 
-describe('RiffweltenConfigService', () => {
+describe('randomizeSealifeTypes', () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
 
   it('selects ten unique tile types and follows each class limit', () => {
-    const service = new RiffweltenConfigService();
     let randomValue = 0;
     vi.spyOn(Math, 'random').mockImplementation(() => {
       randomValue = (randomValue + 0.173) % 1;
@@ -20,7 +19,7 @@ describe('RiffweltenConfigService', () => {
     });
 
     for (let attempt = 0; attempt < 50; attempt += 1) {
-      const result = service.randomizeSealifeTypes();
+      const result = randomizeSealifeTypes();
       const ids = result.map(({ id }) => id);
       const classCounts = result.reduce<Record<string, number>>((counts, type) => {
         counts[type.class] = (counts[type.class] ?? 0) + 1;

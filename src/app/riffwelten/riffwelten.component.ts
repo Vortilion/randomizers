@@ -12,11 +12,11 @@ import { PageHeaderComponent } from '../page-header/page-header.component';
 import { LocalStorageService } from '../shared/local-storage.service';
 import { randomStartingPlayer } from '../shared/random-starting-player';
 import {
-  RiffweltenConfigService,
+  randomizeSealifeTypes,
   SEALIFE_CLASSES,
   SEALIFE_CLASS_LIMITS,
   type SealifeType,
-} from './riffwelten-config.service';
+} from './riffwelten-setup';
 
 const FISH_PER_COLOR_BY_PLAYER_COUNT: Readonly<Record<number, number>> = {
   1: 9,
@@ -41,7 +41,6 @@ const FISH_PER_COLOR_BY_PLAYER_COUNT: Readonly<Record<number, number>> = {
   styleUrl: './riffwelten.component.scss',
 })
 export class RiffweltenComponent {
-  private readonly configService = inject(RiffweltenConfigService);
   private readonly storageService = inject(LocalStorageService);
 
   readonly playerCountOptions: PlayerCountOption[] = [
@@ -99,7 +98,7 @@ export class RiffweltenComponent {
 
   randomizeSetup(): void {
     this.drawStartingPlayer();
-    this.selectedTypes.set(this.configService.randomizeSealifeTypes());
+    this.selectedTypes.set(randomizeSealifeTypes());
   }
 
   private drawStartingPlayer(): void {
