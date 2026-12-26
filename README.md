@@ -53,7 +53,7 @@ The application uses a parent route at `/randomizers`:
 - `/randomizers/shallow-sea`: Shallow Sea (Riffwelten) randomizer
 - `/randomizers/res-arcana`: Res Arcana randomizer
 - `/randomizers/earth`: Earth setup randomizer (solo and 2–5 players)
-- `/randomizers/andromedas-edge`: Andromeda's Edge faction choices, starting player or solo opponent, and setup instructions (1–4 players; includes the 18 supplied English faction names, including expansion factions; solo requires Escalation)
+- `/randomizers/andromedas-edge`: Andromeda's Edge faction choices, starting player or solo opponent, and setup instructions (1–4 players; including expansion factions; solo requires Escalation)
 - `/randomizers/kartograph`: Cartographers base-game map side and scoring-card setup randomizer
 
 ## Deployment
