@@ -16,7 +16,7 @@
   <div
     class="language-selector__options absolute right-0 top-full mt-2 rounded-lg border p-1.5 shadow-xl"
   >
-    @for (lang of availableLangs(); track lang) {
+    @for (lang of availableLangs; track lang) {
       <button
         class="language-selector__option flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm"
         type="button"

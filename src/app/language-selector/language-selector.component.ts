@@ -1,9 +1,7 @@
-import { Component, signal, inject, afterNextRender } from '@angular/core';
-import {
-  TranslocoService,
-  TranslocoPipe,
-  getBrowserLang,
-} from '@jsverse/transloco';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { TranslocoService, TranslocoPipe } from '@jsverse/transloco';
+import { LanguagePreferenceService } from './language-preference.service';
 
 const LANGUAGE_FLAGS: Readonly<Record<string, string>> = {
   de: '🇩🇪',
@@ -18,34 +16,18 @@ const LANGUAGE_FLAGS: Readonly<Record<string, string>> = {
   styleUrl: './language-selector.component.scss',
 })
 export class LanguageSelectorComponent {
-  private translocoService = inject(TranslocoService);
+  private readonly translocoService = inject(TranslocoService);
+  private readonly languagePreference = inject(LanguagePreferenceService);
 
-  activeLang = signal<string>('');
-  availableLangs = signal<string[]>([]);
-
-  constructor() {
-    const browserLang = getBrowserLang();
-    const availableLangs = this.translocoService.getAvailableLangs();
-    this.availableLangs.set(
-      availableLangs.map((lang) => (typeof lang === 'string' ? lang : lang.id)),
-    );
-
-    if (browserLang && this.translocoService.isLang(browserLang)) {
-      this.activeLang.set(browserLang);
-      if (this.translocoService.getActiveLang() !== browserLang) {
-        afterNextRender(() => {
-          this.translocoService.setActiveLang(browserLang);
-        });
-      }
-    } else {
-      const defaultLang = this.translocoService.getDefaultLang();
-      this.activeLang.set(defaultLang);
-    }
-  }
+  readonly activeLang = toSignal(this.translocoService.langChanges$, {
+    initialValue: this.translocoService.getActiveLang(),
+  });
+  readonly availableLangs = this.translocoService
+    .getAvailableLangs()
+    .map((lang) => (typeof lang === 'string' ? lang : lang.id));
 
   changeLanguage(lang: string): void {
-    this.translocoService.setActiveLang(lang);
-    this.activeLang.set(this.translocoService.getActiveLang());
+    this.languagePreference.selectLanguage(lang);
   }
 
   flagForLanguage(lang: string): string {

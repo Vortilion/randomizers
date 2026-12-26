@@ -67,3 +67,5 @@ npm run build:prod
 The build output is written to `dist/browser/`, and the script also copies `index.html` to `404.html` so client-side routing works on GitHub Pages.
 
 ## Notes
+
+- The selected language is saved in browser local storage and shared across the dashboard and all randomizers. On the first visit, the supported browser language (or English) is saved as the default. An unsupported saved value falls back to English.
