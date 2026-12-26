@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectChange } from '@angular/material/select';
@@ -9,7 +9,6 @@ import type { PlayerCountOption } from '../models/player-count-option.model';
 import type { PlaceOfPowerSide } from '../models/place-of-power-side.model';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { PageHeaderComponent } from '../page-header/page-header.component';
-import { LocalStorageService } from '../shared/local-storage.service';
 import { randomStartingPlayer } from '../shared/random-starting-player';
 import { randomizePlaces } from './res-arcana-setup';
 
@@ -42,8 +41,6 @@ const PLACES_BY_EXPANDED_PLAYER_COUNT: Readonly<Record<number, number>> = {
   styleUrl: './res-arcana.component.scss',
 })
 export class ResArcanaComponent {
-  private readonly storageService = inject(LocalStorageService);
-
   readonly useLuxEtTenebrae = signal(false);
   readonly usePerlaeImperii = signal(false);
   readonly playerCount = signal(2);
@@ -72,39 +69,14 @@ export class ResArcanaComponent {
   );
 
   constructor() {
-    const savedLuxEtTenebrae = this.storageService.get<unknown>(
-      'rar-useLuxEtTenebrae',
-    );
-    const savedPerlaeImperii = this.storageService.get<unknown>(
-      'rar-usePerlaeImperii',
-    );
-    const savedPlayerCount = this.storageService.getNumber('rar-playerCount');
-
-    if (typeof savedLuxEtTenebrae === 'boolean') {
-      this.useLuxEtTenebrae.set(savedLuxEtTenebrae);
-    }
-    if (typeof savedPerlaeImperii === 'boolean') {
-      this.usePerlaeImperii.set(savedPerlaeImperii);
-    }
-    if (
-      savedPlayerCount !== null &&
-      Number.isInteger(savedPlayerCount) &&
-      savedPlayerCount >= 2 &&
-      savedPlayerCount <= (this.hasExpansion() ? 5 : 4)
-    ) {
-      this.playerCount.set(savedPlayerCount);
-    }
-
     this.randomizeSetup();
   }
 
   onExpansionChange(expansion: 'lux' | 'perlae', checked: boolean): void {
     if (expansion === 'lux') {
       this.useLuxEtTenebrae.set(checked);
-      this.storageService.set('rar-useLuxEtTenebrae', checked);
     } else {
       this.usePerlaeImperii.set(checked);
-      this.storageService.set('rar-usePerlaeImperii', checked);
     }
 
     if (!this.hasExpansion() && this.playerCount() === 5) {
@@ -138,6 +110,5 @@ export class ResArcanaComponent {
   private setPlayerCount(playerCount: number): void {
     this.playerCount.set(playerCount);
     this.startingPlayer.set(randomStartingPlayer(playerCount));
-    this.storageService.setNumber('rar-playerCount', playerCount);
   }
 }

@@ -9,11 +9,11 @@ describe('ResArcanaComponent', () => {
   let fixture: ComponentFixture<ResArcanaComponent>;
   const savedValues = new Map<string, unknown>();
   const storage = {
-    get: (key: string) => savedValues.get(key) ?? null,
-    getNumber: (key: string) => {
+    get: vi.fn((key: string) => savedValues.get(key) ?? null),
+    getNumber: vi.fn((key: string) => {
       const value = savedValues.get(key);
       return typeof value === 'number' ? value : null;
-    },
+    }),
     set: vi.fn((key: string, value: unknown) => {
       savedValues.set(key, value);
       return true;
@@ -27,6 +27,8 @@ describe('ResArcanaComponent', () => {
 
   beforeEach(async () => {
     savedValues.clear();
+    storage.get.mockClear();
+    storage.getNumber.mockClear();
     storage.set.mockClear();
     storage.setNumber.mockClear();
 
@@ -56,17 +58,31 @@ describe('ResArcanaComponent', () => {
     expect(component.monumentCount()).toBe(7);
   });
 
-  it('reduces a saved five-player setup when all expansions are disabled', () => {
+  it('reduces a five-player setup when all expansions are disabled', () => {
     savedValues.set('rar-useLuxEtTenebrae', true);
     savedValues.set('rar-playerCount', 5);
 
     fixture = TestBed.createComponent(ResArcanaComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+    expect(component.playerCount()).toBe(2);
+    expect(component.useLuxEtTenebrae()).toBe(false);
+    component.onExpansionChange('lux', true);
+    component.onPlayerCountChange({ value: 5 } as MatSelectChange);
     component.onExpansionChange('lux', false);
 
     expect(component.playerCount()).toBe(4);
-    expect(storage.setNumber).toHaveBeenCalledWith('rar-playerCount', 4);
+    expect(storage.get).not.toHaveBeenCalled();
+    expect(storage.getNumber).not.toHaveBeenCalled();
+    expect(storage.set).not.toHaveBeenCalled();
+    expect(storage.setNumber).not.toHaveBeenCalled();
+    component.onExpansionChange('lux', true);
+    component.onExpansionChange('perlae', true);
+    fixture.destroy();
+    fixture = TestBed.createComponent(ResArcanaComponent);
+    expect(fixture.componentInstance.playerCount()).toBe(2);
+    expect(fixture.componentInstance.useLuxEtTenebrae()).toBe(false);
+    expect(fixture.componentInstance.usePerlaeImperii()).toBe(false);
   });
 
   it('draws a starting player for the current player count and on a new setup', () => {

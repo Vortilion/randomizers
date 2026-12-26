@@ -14,11 +14,13 @@ import type { PlayerCountOption } from '../models/player-count-option.model';
 import type { Tile } from '../models/tile.model';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { PageHeaderComponent } from '../page-header/page-header.component';
-import { LocalStorageService } from '../shared/local-storage.service';
 import { randomStartingPlayer } from '../shared/random-starting-player';
-import { GwtNewZealandConfigService } from './gwt-new-zealand-config.service';
-
-const PLAYER_COUNT_STORAGE_KEY = 'gwt-nz-playerCount';
+import {
+  getRandomDeckbuildingModules,
+  getRandomHarborMasters,
+  getRandomNeutralBuildingOrder,
+  getRandomPlayerBuildings,
+} from './gwt-new-zealand-setup';
 
 @Component({
   selector: 'app-gwt-new-zealand',
@@ -38,11 +40,8 @@ const PLAYER_COUNT_STORAGE_KEY = 'gwt-nz-playerCount';
   styleUrl: './gwt-new-zealand.component.scss',
 })
 export class GwtNewZealandComponent {
-  private readonly config = inject(GwtNewZealandConfigService);
   private readonly responsive = inject(BreakpointObserver);
-  private readonly storage = inject(LocalStorageService);
-
-  readonly playerCount = this.config.playerCount;
+  readonly playerCount = signal(2);
   readonly playerCountList: PlayerCountOption[] = [
     { label: '2', value: 2 },
     { label: '3', value: 3 },
@@ -70,35 +69,24 @@ export class GwtNewZealandComponent {
   );
 
   constructor() {
-    const storedPlayerCount = this.storage.getNumber(PLAYER_COUNT_STORAGE_KEY);
-    if (
-      storedPlayerCount !== null &&
-      this.playerCountList.some(({ value }) => value === storedPlayerCount)
-    ) {
-      this.config.setPlayerCount(storedPlayerCount);
-    } else {
-      this.storage.setNumber(PLAYER_COUNT_STORAGE_KEY, this.playerCount());
-    }
-
     this.randomizeSetup();
   }
 
   onPlayerCountChange(event: MatSelectChange): void {
     const playerCount = Number(event.value);
-    this.storage.setNumber(PLAYER_COUNT_STORAGE_KEY, playerCount);
-    this.config.setPlayerCount(playerCount);
+    this.playerCount.set(playerCount);
     this.startingPlayer.set(randomStartingPlayer(playerCount));
   }
 
   randomizeSetup(): void {
     this.startingPlayer.set(randomStartingPlayer(this.playerCount()));
     this.randomNeutralBuildings.set(
-      this.config.getRandomNeutralBuildingOrder(),
+      getRandomNeutralBuildingOrder(),
     );
-    this.randomHarborMasters.set(this.config.getRandomHarborMasters());
-    this.randomPlayerBuildings.set(this.config.getRandomPlayerBuildings());
+    this.randomHarborMasters.set(getRandomHarborMasters());
+    this.randomPlayerBuildings.set(getRandomPlayerBuildings());
     this.randomDeckbuildingModules.set(
-      this.config.getRandomDeckbuildingModules(),
+      getRandomDeckbuildingModules(),
     );
   }
 }

@@ -1,61 +1,16 @@
-import { TestBed } from '@angular/core/testing';
-import { GwtSecondEditionConfigService } from './gwt-second-edition-config.service';
+import { afterEach, vi } from 'vitest';
+import * as setup from './gwt-second-edition-setup';
 
-describe('GwtSecondEditionConfigService', () => {
-  let service: GwtSecondEditionConfigService;
-
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(GwtSecondEditionConfigService);
-  });
-
-  it('should be created', () => {
-    expect(service).toBeTruthy();
-  });
-
-  describe('Signals', () => {
-    it('should have useVariant signal', () => {
-      expect(service.useVariant).toBeDefined();
-    });
-
-    it('should have useRailsToTheNorth signal', () => {
-      expect(service.useRailsToTheNorth).toBeDefined();
-    });
-
-    it('should have playerCount signal', () => {
-      expect(service.playerCount).toBeDefined();
-    });
-
-    it('should set and read useVariant signal', () => {
-      const testData = { name: 'useSimmental', checked: true };
-      service.setUseVariant(testData);
-      expect(service.useVariant()).toEqual(testData);
-    });
-
-    it('should set and read useRailsToTheNorth signal', () => {
-      service.setUseRailsToTheNorth(true);
-      expect(service.useRailsToTheNorth()).toBe(true);
-
-      service.setUseRailsToTheNorth(false);
-      expect(service.useRailsToTheNorth()).toBe(false);
-    });
-
-    it('should set and read playerCount signal', () => {
-      service.setPlayerCount(4);
-      expect(service.playerCount()).toBe(4);
-
-      service.setPlayerCount(2);
-      expect(service.playerCount()).toBe(2);
-    });
-  });
+describe('Second Edition setup', () => {
+  afterEach(() => vi.restoreAllMocks());
 
   describe('Data Arrays', () => {
     it('should have 7 neutral buildings', () => {
-      expect(service.neutralBuildings.length).toBe(7);
+      expect(setup.NEUTRAL_BUILDINGS.length).toBe(7);
     });
 
     it('should have neutral buildings with correct structure', () => {
-      service.neutralBuildings.forEach((building) => {
+      setup.NEUTRAL_BUILDINGS.forEach((building) => {
         expect(building.title).toBeDefined();
         expect(building.sides).toBeDefined();
         expect(building.sides.length).toBeGreaterThan(0);
@@ -63,11 +18,11 @@ describe('GwtSecondEditionConfigService', () => {
     });
 
     it('should have 12 player buildings', () => {
-      expect(service.playerBuildings.length).toBe(12);
+      expect(setup.PLAYER_BUILDINGS.length).toBe(12);
     });
 
     it('should have player buildings with correct structure', () => {
-      service.playerBuildings.forEach((building) => {
+      setup.PLAYER_BUILDINGS.forEach((building) => {
         expect(building.title).toBeDefined();
         expect(building.sides).toBeDefined();
         expect(building.sides.length).toBe(2);
@@ -75,11 +30,11 @@ describe('GwtSecondEditionConfigService', () => {
     });
 
     it('should have 9 station masters', () => {
-      expect(service.stationMasters.length).toBe(9);
+      expect(setup.STATION_MASTERS.length).toBe(9);
     });
 
     it('should have station masters with correct structure', () => {
-      service.stationMasters.forEach((master) => {
+      setup.STATION_MASTERS.forEach((master) => {
         expect(master.title).toBeDefined();
         expect(master.sides).toBeDefined();
         expect(master.sides.length).toBe(1);
@@ -88,7 +43,7 @@ describe('GwtSecondEditionConfigService', () => {
     });
 
     it('should have station masters with image paths', () => {
-      service.stationMasters.forEach((master, index) => {
+      setup.STATION_MASTERS.forEach((master, index) => {
         expect(master.sides[0].image).toBe(`img/gwt-second-edition/station-master-0${index + 1}.png`);
       });
     });
@@ -96,17 +51,17 @@ describe('GwtSecondEditionConfigService', () => {
 
   describe('getRandomNeutralBuildingOrder()', () => {
     it('should return an array', () => {
-      const result = service.getRandomNeutralBuildingOrder();
+      const result = setup.getRandomNeutralBuildingOrder();
       expect(Array.isArray(result)).toBe(true);
     });
 
     it('should return 7 neutral buildings', () => {
-      const result = service.getRandomNeutralBuildingOrder();
+      const result = setup.getRandomNeutralBuildingOrder();
       expect(result.length).toBe(7);
     });
 
     it('should contain all neutral buildings', () => {
-      const result = service.getRandomNeutralBuildingOrder();
+      const result = setup.getRandomNeutralBuildingOrder();
       const titles = result.map((b) => b.title).sort();
       const expectedTitles = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
 
@@ -114,16 +69,16 @@ describe('GwtSecondEditionConfigService', () => {
     });
 
     it('should not modify the original neutralBuildings array', () => {
-      const originalTitles = service.neutralBuildings.map((b) => b.title);
+      const originalTitles = setup.NEUTRAL_BUILDINGS.map((b) => b.title);
 
-      service.getRandomNeutralBuildingOrder();
+      setup.getRandomNeutralBuildingOrder();
 
-      const currentTitles = service.neutralBuildings.map((b) => b.title);
+      const currentTitles = setup.NEUTRAL_BUILDINGS.map((b) => b.title);
       expect(currentTitles).toEqual(originalTitles);
     });
 
     it('should return different orders on multiple calls', () => {
-      const order1 = service.getRandomNeutralBuildingOrder();
+      const order1 = setup.getRandomNeutralBuildingOrder();
 
       // Convert to strings for comparison
       const str1 = order1.map((b) => b.title).join('');
@@ -132,7 +87,7 @@ describe('GwtSecondEditionConfigService', () => {
       // Running multiple times to increase probability
       let allSame = true;
       for (let i = 0; i < 5; i++) {
-        const order = service.getRandomNeutralBuildingOrder();
+        const order = setup.getRandomNeutralBuildingOrder();
         const str = order.map((b) => b.title).join('');
         if (str !== str1) {
           allSame = false;
@@ -147,19 +102,17 @@ describe('GwtSecondEditionConfigService', () => {
 
   describe('getRandomStationMasters()', () => {
     it('should return an array', () => {
-      const result = service.getRandomStationMasters();
+      const result = setup.getRandomStationMasters(false);
       expect(Array.isArray(result)).toBe(true);
     });
 
     it('should return exactly 5 station masters', () => {
-      const result = service.getRandomStationMasters();
+      const result = setup.getRandomStationMasters(false);
       expect(result.length).toBe(5);
     });
 
     it('should return 7 unique station masters from both games with Rails to the North enabled', () => {
-      service.setUseRailsToTheNorth(true);
-
-      const result = service.getRandomStationMasters();
+      const result = setup.getRandomStationMasters(true);
       const titles = result.map((master) => master.title);
 
       expect(result.length).toBe(7);
@@ -167,8 +120,19 @@ describe('GwtSecondEditionConfigService', () => {
       expect(titles.every((title) => ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'].includes(title))).toBe(true);
     });
 
+    it('includes expansion station masters only when Rails to the North is enabled', () => {
+      vi.spyOn(Math, 'random').mockReturnValue(0.55);
+
+      const baseTitles = setup.getRandomStationMasters(false).map(({ title }) => title);
+      const expandedTitles = setup.getRandomStationMasters(true).map(({ title }) => title);
+      expect(baseTitles).not.toContain('10');
+      expect(baseTitles).not.toContain('11');
+      expect(expandedTitles).toContain('10');
+      expect(expandedTitles).toContain('11');
+    });
+
     it('should return unique station masters', () => {
-      const result = service.getRandomStationMasters();
+      const result = setup.getRandomStationMasters(false);
       const titles = result.map((m) => m.title);
       const uniqueTitles = new Set(titles);
 
@@ -176,8 +140,8 @@ describe('GwtSecondEditionConfigService', () => {
     });
 
     it('should only return station masters from the available pool', () => {
-      const result = service.getRandomStationMasters();
-      const availableTitles = service.stationMasters.map((m) => m.title);
+      const result = setup.getRandomStationMasters(false);
+      const availableTitles = setup.STATION_MASTERS.map((m) => m.title);
 
       result.forEach((master) => {
         expect(availableTitles).toContain(master.title);
@@ -185,18 +149,18 @@ describe('GwtSecondEditionConfigService', () => {
     });
 
     it('should not modify the original stationMasters array', () => {
-      const originalLength = service.stationMasters.length;
-      const originalTitles = service.stationMasters.map((m) => m.title).sort();
+      const originalLength = setup.STATION_MASTERS.length;
+      const originalTitles = setup.STATION_MASTERS.map((m) => m.title).sort();
 
-      service.getRandomStationMasters();
+      setup.getRandomStationMasters(false);
 
-      expect(service.stationMasters.length).toBe(originalLength);
-      const currentTitles = service.stationMasters.map((m) => m.title).sort();
+      expect(setup.STATION_MASTERS.length).toBe(originalLength);
+      const currentTitles = setup.STATION_MASTERS.map((m) => m.title).sort();
       expect(currentTitles).toEqual(originalTitles);
     });
 
     it('should return station masters with image property', () => {
-      const result = service.getRandomStationMasters();
+      const result = setup.getRandomStationMasters(false);
 
       result.forEach((master) => {
         expect(master.sides[0].image).toBeDefined();
@@ -205,14 +169,14 @@ describe('GwtSecondEditionConfigService', () => {
     });
 
     it('should return different selections on multiple calls', () => {
-      const selection1 = service.getRandomStationMasters();
+      const selection1 = setup.getRandomStationMasters(false);
 
       const str1 = selection1.map((m) => m.title).join('');
 
       // With C(9,5) = 126 possible combinations, likely to be different
       let allSame = true;
       for (let i = 0; i < 5; i++) {
-        const selection = service.getRandomStationMasters();
+        const selection = setup.getRandomStationMasters(false);
         const str = selection.map((m) => m.title).join('');
         if (str !== str1) {
           allSame = false;
@@ -226,17 +190,17 @@ describe('GwtSecondEditionConfigService', () => {
 
   describe('getRandomPlayerBuildings()', () => {
     it('should return an array', () => {
-      const result = service.getRandomPlayerBuildings();
+      const result = setup.getRandomPlayerBuildings();
       expect(Array.isArray(result)).toBe(true);
     });
 
     it('should return 12 player buildings', () => {
-      const result = service.getRandomPlayerBuildings();
+      const result = setup.getRandomPlayerBuildings();
       expect(result.length).toBe(12);
     });
 
     it('should contain all building titles', () => {
-      const result = service.getRandomPlayerBuildings();
+      const result = setup.getRandomPlayerBuildings();
       const titles = result
         .map((b) => b.title)
         .sort((a, b) => {
@@ -248,7 +212,7 @@ describe('GwtSecondEditionConfigService', () => {
     });
 
     it('should have exactly 1 side per building', () => {
-      const result = service.getRandomPlayerBuildings();
+      const result = setup.getRandomPlayerBuildings();
 
       result.forEach((building) => {
         expect(building.sides.length).toBe(1);
@@ -256,18 +220,18 @@ describe('GwtSecondEditionConfigService', () => {
     });
 
     it('should not modify the original playerBuildings array', () => {
-      const originalLength = service.playerBuildings.length;
-      const originalSides = service.playerBuildings.map((b) => b.sides.length);
+      const originalLength = setup.PLAYER_BUILDINGS.length;
+      const originalSides = setup.PLAYER_BUILDINGS.map((b) => b.sides.length);
 
-      service.getRandomPlayerBuildings();
+      setup.getRandomPlayerBuildings();
 
-      expect(service.playerBuildings.length).toBe(originalLength);
-      const currentSides = service.playerBuildings.map((b) => b.sides.length);
+      expect(setup.PLAYER_BUILDINGS.length).toBe(originalLength);
+      const currentSides = setup.PLAYER_BUILDINGS.map((b) => b.sides.length);
       expect(currentSides).toEqual(originalSides);
     });
 
     it('should remove either side a or side b', () => {
-      const result = service.getRandomPlayerBuildings();
+      const result = setup.getRandomPlayerBuildings();
 
       result.forEach((building) => {
         const sideTitle = building.sides[0].title;
@@ -279,7 +243,7 @@ describe('GwtSecondEditionConfigService', () => {
       const results = [];
 
       for (let i = 0; i < 20; i++) {
-        const result = service.getRandomPlayerBuildings();
+        const result = setup.getRandomPlayerBuildings();
         results.push(result);
       }
 
@@ -300,8 +264,8 @@ describe('GwtSecondEditionConfigService', () => {
     });
 
     it('should create independent copies of buildings', () => {
-      const result1 = service.getRandomPlayerBuildings();
-      const result2 = service.getRandomPlayerBuildings();
+      const result1 = setup.getRandomPlayerBuildings();
+      const result2 = setup.getRandomPlayerBuildings();
 
       // They should be different objects
       expect(result1).not.toBe(result2);
@@ -311,8 +275,8 @@ describe('GwtSecondEditionConfigService', () => {
 
   describe('Data Integrity', () => {
     it('should preserve all building properties during randomization', () => {
-      const original = service.neutralBuildings[0];
-      const randomized = service.getRandomNeutralBuildingOrder();
+      const original = setup.NEUTRAL_BUILDINGS[0];
+      const randomized = setup.getRandomNeutralBuildingOrder();
       const found = randomized.find((b) => b.title === original.title);
 
       expect(found).toBeDefined();
@@ -321,8 +285,8 @@ describe('GwtSecondEditionConfigService', () => {
     });
 
     it('should preserve station master properties', () => {
-      const original = service.stationMasters[0];
-      const result = service.getRandomStationMasters();
+      const original = setup.STATION_MASTERS[0];
+      const result = setup.getRandomStationMasters(false);
       const found = result.find((m) => m.title === original.title);
 
       if (found) {

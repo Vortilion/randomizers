@@ -7,10 +7,16 @@ import { RiffweltenComponent } from './riffwelten.component';
 describe('RiffweltenComponent', () => {
   let component: RiffweltenComponent;
   let fixture: ComponentFixture<RiffweltenComponent>;
+  const storage = {
+    getNumber: vi.fn(() => 4),
+    setNumber: vi.fn(),
+  };
 
   afterEach(() => vi.restoreAllMocks());
 
   beforeEach(async () => {
+    storage.getNumber.mockClear();
+    storage.setNumber.mockClear();
     TestBed.overrideComponent(RiffweltenComponent, {
       set: {
         template: '',
@@ -22,7 +28,7 @@ describe('RiffweltenComponent', () => {
       providers: [
         {
           provide: LocalStorageService,
-          useValue: { getNumber: () => null, setNumber: () => undefined },
+          useValue: storage,
         },
       ],
     }).compileComponents();
@@ -30,6 +36,18 @@ describe('RiffweltenComponent', () => {
     fixture = TestBed.createComponent(RiffweltenComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+  });
+
+  it('ignores stored player counts and resets the count on a new visit', () => {
+    expect(component.playerCount()).toBe(2);
+    component.onPlayerCountChange({ value: 1 } as MatSelectChange);
+    expect(component.playerCount()).toBe(1);
+    expect(storage.getNumber).not.toHaveBeenCalled();
+    expect(storage.setNumber).not.toHaveBeenCalled();
+
+    fixture.destroy();
+    fixture = TestBed.createComponent(RiffweltenComponent);
+    expect(fixture.componentInstance.playerCount()).toBe(2);
   });
 
   it('uses the correct number of copies for each player count', () => {

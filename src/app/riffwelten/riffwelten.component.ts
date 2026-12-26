@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -9,7 +9,6 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import type { PlayerCountOption } from '../models/player-count-option.model';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { PageHeaderComponent } from '../page-header/page-header.component';
-import { LocalStorageService } from '../shared/local-storage.service';
 import { randomStartingPlayer } from '../shared/random-starting-player';
 import {
   randomizeSealifeTypes,
@@ -41,8 +40,6 @@ const FISH_PER_COLOR_BY_PLAYER_COUNT: Readonly<Record<number, number>> = {
   styleUrl: './riffwelten.component.scss',
 })
 export class RiffweltenComponent {
-  private readonly storageService = inject(LocalStorageService);
-
   readonly playerCountOptions: PlayerCountOption[] = [
     { label: '1', value: 1 },
     { label: '2', value: 2 },
@@ -70,18 +67,6 @@ export class RiffweltenComponent {
   );
 
   constructor() {
-    const savedPlayerCount = this.storageService.getNumber(
-      'riffwelten-playerCount',
-    );
-    if (
-      savedPlayerCount !== null &&
-      Number.isInteger(savedPlayerCount) &&
-      savedPlayerCount >= 1 &&
-      savedPlayerCount <= 4
-    ) {
-      this.playerCount.set(savedPlayerCount);
-    }
-
     this.randomizeSetup();
   }
 
@@ -92,7 +77,6 @@ export class RiffweltenComponent {
     }
 
     this.playerCount.set(playerCount);
-    this.storageService.setNumber('riffwelten-playerCount', playerCount);
     this.drawStartingPlayer();
   }
 

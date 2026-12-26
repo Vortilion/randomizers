@@ -8,7 +8,6 @@ import type { MatSelectChange } from '@angular/material/select';
 import { of } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GwtNewZealandConfigService } from './gwt-new-zealand-config.service';
 import { GwtNewZealandComponent } from './gwt-new-zealand.component';
 import { LocalStorageService } from '../shared/local-storage.service';
 
@@ -17,8 +16,8 @@ const breakpointObserverMock = {
 };
 
 const localStorageServiceMock = {
-  getNumber: () => null,
-  setNumber: () => undefined,
+  getNumber: vi.fn(() => 4),
+  setNumber: vi.fn(),
 };
 
 const resolveComponentResources = (
@@ -41,12 +40,13 @@ describe('GwtNewZealandComponent', () => {
   afterEach(() => vi.restoreAllMocks());
 
   beforeEach(async () => {
+    localStorageServiceMock.getNumber.mockClear();
+    localStorageServiceMock.setNumber.mockClear();
     await resolveComponentResources(() => Promise.resolve(''));
 
     await TestBed.configureTestingModule({
       imports: [GwtNewZealandComponent],
       providers: [
-        GwtNewZealandConfigService,
         { provide: BreakpointObserver, useValue: breakpointObserverMock },
         { provide: LocalStorageService, useValue: localStorageServiceMock },
       ],
@@ -68,6 +68,18 @@ describe('GwtNewZealandComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('ignores stored player counts and resets the count on a new visit', () => {
+    expect(component.playerCount()).toBe(2);
+    component.onPlayerCountChange({ value: 4 } as MatSelectChange);
+    expect(component.playerCount()).toBe(4);
+    expect(localStorageServiceMock.getNumber).not.toHaveBeenCalled();
+    expect(localStorageServiceMock.setNumber).not.toHaveBeenCalled();
+
+    fixture.destroy();
+    fixture = TestBed.createComponent(GwtNewZealandComponent);
+    expect(fixture.componentInstance.playerCount()).toBe(2);
   });
 
   it('draws a starting player on count changes and on a new setup', () => {

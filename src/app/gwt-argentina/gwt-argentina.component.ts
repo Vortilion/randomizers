@@ -11,11 +11,15 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { map } from 'rxjs/operators';
 import type { PlayerCountOption } from '../models/player-count-option.model';
 import type { Tile } from '../models/tile.model';
-import { GwtArgentinaConfigService } from './gwt-argentina-config.service';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { PageHeaderComponent } from '../page-header/page-header.component';
-import { LocalStorageService } from '../shared/local-storage.service';
 import { randomStartingPlayer } from '../shared/random-starting-player';
+import {
+  getRandomCities,
+  getRandomNeutralBuildingOrder,
+  getRandomPlayerBuildings,
+  getRandomStationMasters,
+} from './gwt-argentina-setup';
 
 @Component({
   selector: 'app-gwt-argentina',
@@ -33,9 +37,7 @@ import { randomStartingPlayer } from '../shared/random-starting-player';
   styleUrls: ['./gwt-argentina.component.scss'],
 })
 export class GwtArgentinaComponent {
-  private applicationConfigService = inject(GwtArgentinaConfigService);
   private responsive = inject(BreakpointObserver);
-  private storageService = inject(LocalStorageService);
 
   randomNeutralBuildings = signal<Tile[]>([]);
   randomPlayerBuildings = signal<Tile[]>([]);
@@ -62,40 +64,32 @@ export class GwtArgentinaComponent {
     { initialValue: false }
   );
 
-  playerCount = this.applicationConfigService.playerCount;
+  playerCount = signal(2);
 
   constructor() {
-    const playerCountValue = this.storageService.getNumber('rar-playerCount');
-    if (playerCountValue !== null) {
-      this.applicationConfigService.setPlayerCount(playerCountValue);
-    } else {
-      this.storageService.setNumber('rar-playerCount', 2);
-    }
-
     this.randomizeSetup();
   }
 
   onPlayerCountChange(event: MatSelectChange): void {
     const playerCount = Number(event.value);
-    this.storageService.setNumber('rar-playerCount', playerCount);
-    this.applicationConfigService.setPlayerCount(playerCount);
+    this.playerCount.set(playerCount);
     this.startingPlayer.set(randomStartingPlayer(playerCount));
   }
 
   randomizeSetup(): void {
     this.startingPlayer.set(randomStartingPlayer(this.playerCount()));
     this.randomNeutralBuildings.set(
-      this.applicationConfigService.getRandomNeutralBuildingOrder(),
+      getRandomNeutralBuildingOrder(),
     );
 
     this.randomStationMasters.set(
-      this.applicationConfigService.getRandomStationMasters(),
+      getRandomStationMasters(),
     );
 
     this.randomPlayerBuildings.set(
-      this.applicationConfigService.getRandomPlayerBuildings(),
+      getRandomPlayerBuildings(),
     );
 
-    this.randomCities.set(this.applicationConfigService.getRandomCities());
+    this.randomCities.set(getRandomCities());
   }
 }

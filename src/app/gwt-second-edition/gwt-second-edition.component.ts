@@ -18,9 +18,12 @@ import type { PlayerCountOption } from '../models/player-count-option.model';
 import type { Tile } from '../models/tile.model';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { PageHeaderComponent } from '../page-header/page-header.component';
-import { LocalStorageService } from '../shared/local-storage.service';
 import { randomStartingPlayer } from '../shared/random-starting-player';
-import { GwtSecondEditionConfigService } from './gwt-second-edition-config.service';
+import {
+  getRandomNeutralBuildingOrder,
+  getRandomPlayerBuildings,
+  getRandomStationMasters,
+} from './gwt-second-edition-setup';
 import { VariantWarningDialogComponent } from './variant-warning-dialog.component';
 
 @Component({
@@ -43,9 +46,7 @@ import { VariantWarningDialogComponent } from './variant-warning-dialog.componen
 })
 export class GwtSecondEditionComponent {
   readonly dialog = inject(MatDialog);
-  private applicationConfigService = inject(GwtSecondEditionConfigService);
   private responsive = inject(BreakpointObserver);
-  private storage = inject(LocalStorageService);
 
   randomNeutralBuildings = signal<Tile[]>([]);
   randomPlayerBuildings = signal<Tile[]>([]);
@@ -71,48 +72,12 @@ export class GwtSecondEditionComponent {
     { initialValue: false }
   );
 
-  playerCount = this.applicationConfigService.playerCount;
+  playerCount = signal(2);
   useSimmental = signal<boolean>(false);
   useBrahman = signal<boolean>(false);
-  useRailsToTheNorth = this.applicationConfigService.useRailsToTheNorth;
+  useRailsToTheNorth = signal(false);
 
   constructor() {
-    const playerCount = this.storage.get<number>('gwt2-playerCount');
-    if (typeof playerCount === 'number') {
-      this.applicationConfigService.setPlayerCount(playerCount);
-    } else {
-      this.storage.set('gwt2-playerCount', 2);
-    }
-
-    const useSimmental = this.storage.get<boolean>('gwt2-useSimmental');
-    if (typeof useSimmental === 'boolean') {
-      this.useSimmental.set(useSimmental);
-      this.applicationConfigService.setUseVariant({
-        name: 'useSimmental',
-        checked: useSimmental,
-      });
-    } else {
-      this.storage.set('gwt2-useSimmental', false);
-    }
-
-    const useBrahman = this.storage.get<boolean>('gwt2-useBrahman');
-    if (typeof useBrahman === 'boolean') {
-      this.useBrahman.set(useBrahman);
-      this.applicationConfigService.setUseVariant({
-        name: 'useBrahman',
-        checked: useBrahman,
-      });
-    } else {
-      this.storage.set('gwt2-useBrahman', false);
-    }
-
-    const useRailsToTheNorth = this.storage.get<boolean>('gwt2-useRailsToTheNorth');
-    if (typeof useRailsToTheNorth === 'boolean') {
-      this.applicationConfigService.setUseRailsToTheNorth(useRailsToTheNorth);
-    } else {
-      this.storage.set('gwt2-useRailsToTheNorth', false);
-    }
-
     this.randomizeSetup();
   }
 
@@ -122,8 +87,7 @@ export class GwtSecondEditionComponent {
 
   onPlayerCountChange(event: MatSelectChange): void {
     const playerCount = Number(event.value);
-    this.storage.set('gwt2-playerCount', playerCount);
-    this.applicationConfigService.setPlayerCount(playerCount);
+    this.playerCount.set(playerCount);
     this.startingPlayer.set(randomStartingPlayer(playerCount));
   }
 
@@ -131,21 +95,8 @@ export class GwtSecondEditionComponent {
     const dialogRef = this.openDialog();
 
     dialogRef.afterClosed().subscribe(() => {
-      this.storage.set('gwt2-useSimmental', false);
       this.useSimmental.set(false);
-
-      this.applicationConfigService.setUseVariant({
-        name: 'useSimmental',
-        checked: false,
-      });
-
-      this.storage.set('gwt2-useBrahman', false);
       this.useBrahman.set(false);
-
-      this.applicationConfigService.setUseVariant({
-        name: 'useBrahman',
-        checked: false,
-      });
     });
   }
 
@@ -156,37 +107,31 @@ export class GwtSecondEditionComponent {
     ) {
       this.resetVariants();
     } else {
-      this.storage.set(`gwt2-${event.source.name}`, event.checked);
       if (name === 'useSimmental') {
         this.useSimmental.set(event.checked);
       } else if (name === 'useBrahman') {
         this.useBrahman.set(event.checked);
       }
-      this.applicationConfigService.setUseVariant({
-        name,
-        checked: event.checked,
-      });
     }
   }
 
   onExpansionChange(event: MatSlideToggleChange): void {
-    this.storage.set('gwt2-useRailsToTheNorth', event.checked);
-    this.applicationConfigService.setUseRailsToTheNorth(event.checked);
-    this.randomStationMasters.set(this.applicationConfigService.getRandomStationMasters());
+    this.useRailsToTheNorth.set(event.checked);
+    this.randomStationMasters.set(getRandomStationMasters(event.checked));
   }
 
   randomizeSetup(): void {
     this.startingPlayer.set(randomStartingPlayer(this.playerCount()));
     this.randomNeutralBuildings.set(
-      this.applicationConfigService.getRandomNeutralBuildingOrder(),
+      getRandomNeutralBuildingOrder(),
     );
 
     this.randomStationMasters.set(
-      this.applicationConfigService.getRandomStationMasters(),
+      getRandomStationMasters(this.useRailsToTheNorth()),
     );
 
     this.randomPlayerBuildings.set(
-      this.applicationConfigService.getRandomPlayerBuildings(),
+      getRandomPlayerBuildings(),
     );
   }
 }

@@ -69,3 +69,4 @@ The build output is written to `dist/browser/`, and the script also copies `inde
 ## Notes
 
 - The selected language is saved in browser local storage and shared across the dashboard and all randomizers. On the first visit, the supported browser language (or English) is saved as the default. An unsupported saved value falls back to English.
+- Player counts, expansions and other setup choices are not saved and reset when a randomizer is reopened.
